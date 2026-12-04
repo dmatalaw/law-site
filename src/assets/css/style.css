@@ -681,3 +681,17 @@ html.a11y-contrast .band::before { background: rgb(0 0 0 / .9) !important; }
 .section--black .note { color: #a8a8a8; }
 .split__media img.split__media--duo { object-position: 42% 50%; }
 @media (max-width: 760px) { .hero--slides::before { background: linear-gradient(180deg, rgb(7 18 38 / .72) 0%, rgb(7 18 38 / .88) 100%); } }
+
+/* ---------- v2.2: DPO check questionnaire ---------- */
+.quiz { display: grid; gap: 1.25rem; }
+.quiz fieldset { margin: 0; padding: 1.25rem 1.4rem; border: 1px solid var(--line, #d9dde4); border-radius: var(--radius); background: #fff; }
+.quiz legend { padding-inline: .4rem; font-weight: 700; color: var(--navy); }
+.quiz legend span { display: block; font-weight: 400; font-size: var(--fs-sm); color: var(--ink-soft); margin-top: .35rem; }
+.quiz__q { margin: 0 0 .85rem; font-size: 1.05rem; line-height: 1.6; }
+.quiz__opts { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+.quiz__opts .check { align-items: center; font-size: 1rem; cursor: pointer; }
+.quiz__opts .check input { margin-top: 0; }
+.quiz__result { margin-top: 1.5rem; }
+.quiz__result .callout { margin: 0; }
+.quiz__result h3 { margin-top: 0; }
+html.a11y-contrast .quiz fieldset { background: #000 !important; color: #fff !important; border-color: #fff !important; }

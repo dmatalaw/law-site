@@ -211,6 +211,24 @@
     });
   });
 
+  /* ---------- Contact form: preselect topic via #area=<key> (hash, not query string) ---------- */
+  const applyArea = (scroll) => {
+    const m = location.hash.match(/(?:^#|&)area=([\w-]+)/);
+    const sel = $('#f-area');
+    if (!m || !sel) return;
+    const opt = $(`option[data-key="${m[1]}"]`, sel);
+    if (!opt) return;
+    opt.selected = true;
+    if (scroll) {
+      const card = $('#contact-form');
+      if (card) card.scrollIntoView({ behavior: document.documentElement.classList.contains('a11y-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      const first = $('#f-name');
+      if (first) first.focus({ preventScroll: true });
+    }
+  };
+  applyArea(false);
+  window.addEventListener('hashchange', () => applyArea(true));
+
   /* ---------- Current year fallbacks ---------- */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();

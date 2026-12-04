@@ -1,6 +1,6 @@
 <div class="form-card" id="contact-form">
   <h2>השאירו פרטים ונחזור אליכם</h2>
-  <p class="lead">נשמח לשמוע במה מדובר. נחזור אליכם בהקדם, בדרך כלל באותו יום עבודה.</p>
+  <p class="lead">נשמח לשמוע במה מדובר. נחזור אליכם בהקדם, בדרך כלל עד סוף יום העבודה הבא.</p>
   <form name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-validate novalidate>
     <input type="hidden" name="form-name" value="contact">
     <p class="hp" aria-hidden="true"><label>אל תמלאו שדה זה <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -24,10 +24,10 @@
         <label for="f-area">נושא הפנייה <span class="req" aria-hidden="true">*</span></label>
         <select id="f-area" name="area" required aria-required="true" aria-describedby="f-area-error">
           <option value="">בחרו נושא</option>
-          <option>הגנת הפרטיות / DPO</option>
-          <option>נדל״ן ומקרקעין</option>
-          <option>משפחה, צוואות וירושה</option>
-          <option>אחר</option>
+          <option data-key="privacy">הגנת הפרטיות / DPO</option>
+          <option data-key="realestate">נדל״ן ומקרקעין</option>
+          <option data-key="family">משפחה, צוואות וירושה</option>
+          <option data-key="other">אחר</option>
         </select>
         <p class="field__error" id="f-area-error" aria-live="polite"></p>
       </div>
@@ -37,7 +37,7 @@
         <p class="field__hint" id="f-msg-hint">תיאור קצר בלבד. אנא אל תפרטו בטופס מידע רפואי, פלילי או מידע רגיש אחר – נשוחח על כך בשיחה.</p>
       </div>
       <div class="field field--full form-notice" id="privacy-notice">
-        <p><strong>הודעה לפי סעיף 11 לחוק הגנת הפרטיות:</strong> אינכם חייבים על פי חוק למסור את הפרטים, אך בלעדיהם לא נוכל לחזור אליכם. הפרטים ישמשו לטיפול בפנייתכם בלבד, יישמרו במאגר המשרד ויועברו רק לספקי שירות הפועלים מטעמנו (אחסון האתר וניהול הטפסים, לרבות מחוץ לישראל) לצורך זה. באפשרותכם לעיין במידע, לבקש לתקנו או למחקו. פרטים נוספים ב<a href="/privacy-policy/">מדיניות הפרטיות</a>.</p>
+        <p><strong>הודעה לפי סעיף 11 לחוק הגנת הפרטיות:</strong> בעל השליטה במאגר הוא {{office.name}} ({{office.privacyEmail}}). אינכם חייבים על פי חוק למסור את הפרטים, אך בלעדיהם לא נוכל לחזור אליכם. הפרטים ישמשו לטיפול בפנייתכם, ואם תסמנו זאת בנפרד – גם לשליחת עדכונים משפטיים. הם יישמרו במאגר המשרד ויועברו רק לספקי שירות הפועלים מטעמנו (אחסון האתר, ניהול הטפסים והדוא״ל, לרבות מחוץ לישראל) לצורך זה. באפשרותכם לעיין במידע ולבקש לתקנו או למחקו. פרטים נוספים ב<a href="/privacy-policy/">מדיניות הפרטיות</a>.</p>
       </div>
       <div class="field field--full">
         <label class="check" for="f-consent">

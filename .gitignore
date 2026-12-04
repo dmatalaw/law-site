@@ -9,3 +9,6 @@ Thumbs.db
 desktop.ini
 .DS_Store
 node_modules/
+
+# קובצי מקור של תמונות AI – לא מתפרסמים במאגר (כלל תוכן 6)
+Pictures/

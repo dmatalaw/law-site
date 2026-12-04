@@ -1,13 +1,14 @@
 {
   "_note": "כל פרטי המשרד במקום אחד. משנים כאן ומריצים: node build.mjs",
   "siteUrl": "https://www.example-law.co.il",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "office": {
     "name": "משרד עורכי דין ישראל ישראלי",
     "brand": "ישראל ישראלי",
     "brandSub": "משרד עורכי דין",
     "monogram": "י״י",
     "lawyer": "עו״ד ישראל ישראלי",
+    "admissionYear": "",
     "phone": "03-000-0000",
     "phoneHref": "+97230000000",
     "mobile": "050-000-0000",
@@ -44,7 +45,7 @@
     "ga4Id": ""
   },
   "features": {
-    "testimonials": true,
+    "testimonials": false,
     "cookieBannerAlways": true,
     "_cookieNote": "true = הצגת באנר העוגיות גם בלי GA4 (להדגמה). באתר חי: false אם אין עוגיות לא-הכרחיות",
     "_testimonialsNote": "להציג המלצות רק בהסכמה בכתב של הלקוח; false מסתיר את המדור"
