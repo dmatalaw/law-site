@@ -11,6 +11,12 @@ const DIST = join(ROOT, 'dist');
 const cfg = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
 const O = cfg.office, E = cfg.officeEn;
 const SITE = cfg.siteUrl.replace(/\/$/, '');
+// BASE_PATH: נתיב בסיס לאירוח בתת-תיקייה (למשל GitHub Pages: /repo-name). DEMO=1: גרסת הדגמה – noindex ובלי שליחת טפסים.
+const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
+const DEMO = process.env.DEMO === '1';
+const withBase = (h) => !BASE ? h : h
+  .replace(/(\s(?:href|src|action|srcset|imagesrcset)=")\/(?!\/)/g, `$1${BASE}/`)
+  .replace(/(,\s*)\/assets\//g, `$1${BASE}/assets/`);
 
 /* ---------- utilities ---------- */
 const walk = (dir) => readdirSync(dir).flatMap((f) => {
@@ -86,7 +92,9 @@ assetMap['js/prefs.js'] = `/assets/js/prefs.js?v=${hash(readFileSync(join(SRC, '
 /* static root files */
 for (const f of walk(join(SRC, 'static'))) {
   const rel = relative(join(SRC, 'static'), f);
-  write(join(DIST, rel), fill(readFileSync(f, 'utf8')));
+  let s = fill(readFileSync(f, 'utf8'));
+  if (rel.endsWith('.webmanifest')) s = s.replace(/"\/(?!\/)/g, `"${BASE}/`);
+  write(join(DIST, rel), s);
 }
 
 /* ---------- navigation ---------- */
@@ -378,7 +386,7 @@ function layout(meta, body) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(meta.description)}">
-  ${meta.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
+  ${DEMO ? '<meta name="robots" content="noindex, nofollow">' : meta.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
   <link rel="canonical" href="${url}">
   ${alt}
   <meta property="og:type" content="${meta.article ? 'article' : 'website'}">
@@ -402,7 +410,7 @@ function layout(meta, body) {
   <script src="${assetMap['js/main.js']}" defer></script>
   ${jsonLd(meta, body)}
 </head>
-<body class="${meta.bodyClass || ''}" data-ga="${esc(cfg.analytics.ga4Id || '')}" data-banner="${showBanner ? '1' : '0'}">
+<body class="${meta.bodyClass || ''}" data-ga="${esc(cfg.analytics.ga4Id || '')}" data-banner="${showBanner ? '1' : '0'}" data-demo="${DEMO ? '1' : '0'}">
 ${header(meta)}
 <main id="main" tabindex="-1">
 ${crumbsHtml(meta)}
@@ -426,7 +434,7 @@ for (const f of walk(join(SRC, 'pages')).filter((p) => p.endsWith('.html'))) {
   if (!cfg.features.testimonials) body = body.replace(/<!--testimonials-->[\s\S]*?<!--\/testimonials-->/g, '');
   body = body.replace(/\{%\s*include\s+([\w-]+)\s*%\}/g, (_, n) => readFileSync(join(SRC, 'partials', `${n}.html`), 'utf8'));
   body = fill(imgShortcode(body));
-  const html = fill(layout(meta, body));
+  const html = withBase(fill(layout(meta, body)));
   const out = meta.path.endsWith('.html') ? join(DIST, meta.path) : join(DIST, meta.path, 'index.html');
   write(out, html);
   pages.push(meta);
@@ -442,11 +450,12 @@ const sm = pages.filter((p) => !p.noindex && !p.path.endsWith('404.html'))
     return `  <url>\n    <loc>${SITE}${p.path}</loc>\n    <lastmod>${(p.article && (p.article.modified || p.article.published)) || today}</lastmod>\n    <priority>${pri}</priority>${alts}\n  </url>`;
   }).join('\n');
 write(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm}\n</urlset>\n`);
-write(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /thank-you/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write(join(DIST, 'robots.txt'), DEMO ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /thank-you/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write(join(DIST, '.nojekyll'), '');
 
 /* security.txt: expires in one year */
 const exp = new Date(Date.now() + 365 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
 write(join(DIST, '.well-known/security.txt'), `Contact: mailto:${O.email}\nExpires: ${exp}\nPreferred-Languages: he, en\nCanonical: ${SITE}/.well-known/security.txt\n`);
 
 if (missing.size) console.warn('⚠ missing tokens:', [...missing].join(', '));
-console.log(`✓ built ${pages.length} pages → dist/`);
+console.log(`✓ built ${pages.length} pages → dist/${BASE ? `  (base: ${BASE})` : ''}${DEMO ? '  [DEMO]' : ''}`);

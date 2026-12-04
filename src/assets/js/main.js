@@ -197,6 +197,8 @@
         return;
       }
       status.textContent = '';
+      // גרסת הדגמה (GitHub Pages): לא שולחים נתונים לשום מקום – רק מציגים את דף התודה
+      if (document.body.dataset.demo === '1') { e.preventDefault(); window.location.href = form.getAttribute('action'); return; }
       const btn = $('button[type=submit]', form);
       if (btn) { btn.disabled = true; btn.textContent = M.sending; }
     });
