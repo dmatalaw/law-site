@@ -82,7 +82,8 @@ dist/                 ← הפלט להעלאה (נוצר אוטומטית – �
 | גרסה | תגית Git | צפייה (GitHub Pages) |
 |---|---|---|
 | 1 – גרסה ראשונה | `v1` | https://dmatalaw.github.io/law-site/v1/ |
-| 2 – פלטה כחול-זהב-שחור, לוגו M, Hero מתחלף, 3 מאמרים | `v2` | https://dmatalaw.github.io/law-site/ |
+| 2 – פלטה כחול-זהב-שחור, לוגו M, Hero מתחלף, 3 מאמרים | `v2` | (בקוד בלבד: `git checkout v2`) |
+| 2.1 – תמונות עורכי דין מתיקיית `Pictures` | `v2.1` | https://dmatalaw.github.io/law-site/ |
 
 גרסה קודמת לעולם לא נמחקת: כל גרסה נשמרת כתגית (`git tag`), וה-workflow בונה את `v1` לתת-תיקייה `/v1/`.
 לחזרה לגרסה ישנה מקומית: `git checkout v1` (ובחזרה: `git checkout main`).
