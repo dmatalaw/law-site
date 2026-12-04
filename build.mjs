@@ -67,7 +67,7 @@ function imgShortcode(html) {
       const { w, h } = webpSize(small);
       const isEager = eager.trim() === 'eager';
       const srcset = existsSync(big)
-        ? ` srcset="/assets/img/${name}-800.webp 800w, /assets/img/${name}-1600.webp 1600w" sizes="${(sizes.trim() || '(max-width: 900px) 100vw, 50vw')}"` : '';
+        ? ` srcset="/assets/img/${name}-800.webp 800w, /assets/img/${name}-1600.webp ${webpSize(big).w}w" sizes="${(sizes.trim() || '(max-width: 900px) 100vw, 50vw')}"` : '';
       return `<img src="/assets/img/${name}-800.webp"${srcset} width="${w}" height="${h}" alt="${esc(alt.trim())}"${cls.trim() ? ` class="${cls.trim()}"` : ''} ${isEager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
     });
 }

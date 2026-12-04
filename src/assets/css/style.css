@@ -610,10 +610,11 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
    ========================================================= */
 .hero__slide { position: absolute; inset: 0; }
 .hero__slide img { width: 100%; height: 100%; object-fit: cover; }
-.hero--slides .hero__slide:not(:first-child) { opacity: 0; animation: heroFade 24s linear infinite both; }
+.hero--slides .hero__slide:not(:first-child) { opacity: 0; animation: heroFade 32s linear infinite both; }
 .hero--slides .hero__slide:nth-child(2) { animation-delay: 7s; }
 .hero--slides .hero__slide:nth-child(3) { animation-delay: 15s; }
-@keyframes heroFade { 0% { opacity: 0; } 6% { opacity: 1; } 33% { opacity: 1; } 39% { opacity: 0; } 100% { opacity: 0; } }
+.hero--slides .hero__slide:nth-child(4) { animation-delay: 23s; }
+@keyframes heroFade { 0% { opacity: 0; } 4.5% { opacity: 1; } 25% { opacity: 1; } 29.5% { opacity: 0; } 100% { opacity: 0; } }
 .hero.is-paused .hero__slide { animation-play-state: paused; }
 .hero__pause {
   position: absolute; z-index: 1; bottom: 1.25rem; inset-inline-end: 1.25rem; width: 44px; height: 44px; border-radius: 50%;
@@ -653,15 +654,15 @@ html.a11y-motion .hero__pause { display: none; }
 /* audience cards with photo */
 .audience { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
 @media (max-width: 860px) { .audience { grid-template-columns: 1fr; } }
-.audience__card { position: relative; display: grid; grid-template-columns: 220px 1fr; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
-.audience__card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; min-height: 100%; }
+.audience__card { position: relative; display: grid; grid-template-columns: 1fr; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+.audience__card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; }
 .audience__body { padding: 1.75rem 1.75rem 1.5rem; display: flex; flex-direction: column; }
 .audience__body h3 { margin-bottom: .4rem; }
 .audience__body ul { list-style: none; padding: 0; margin: .5rem 0 1.25rem; display: grid; gap: .35rem; font-size: var(--fs-sm); }
 .audience__body li { display: flex; gap: .6rem; align-items: baseline; }
 .audience__body li::before { content: ""; flex: none; width: 6px; height: 6px; transform: rotate(45deg) translateY(-2px); background: var(--gold); }
 .audience__body .btn { margin-top: auto; align-self: flex-start; }
-@media (max-width: 520px) { .audience__card { grid-template-columns: 1fr; } .audience__card img { aspect-ratio: 16 / 10; } }
+
 .photo-note { font-size: .8rem; color: var(--ink-soft); margin-top: 1rem; text-align: center; }
 .section--black .photo-note { color: #9a9a9a; }
 
@@ -678,3 +679,5 @@ html.a11y-contrast .band::before { background: rgb(0 0 0 / .9) !important; }
 .section--black .quote figcaption { color: #fff; }
 .section--black .quote figcaption span { color: #b0b0b0; }
 .section--black .note { color: #a8a8a8; }
+.split__media img.split__media--duo { object-position: 42% 50%; }
+@media (max-width: 760px) { .hero--slides::before { background: linear-gradient(180deg, rgb(7 18 38 / .72) 0%, rgb(7 18 38 / .88) 100%); } }
