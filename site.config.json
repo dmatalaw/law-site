@@ -1,0 +1,54 @@
+{
+  "_note": "כל פרטי המשרד במקום אחד. משנים כאן ומריצים: node build.mjs",
+  "siteUrl": "https://www.example-law.co.il",
+  "updated": "2026-12-03",
+  "office": {
+    "name": "משרד עורכי דין ישראל ישראלי",
+    "brand": "ישראל ישראלי",
+    "brandSub": "משרד עורכי דין",
+    "monogram": "י״י",
+    "lawyer": "עו״ד ישראל ישראלי",
+    "license": "00000",
+    "admittedYear": "2010",
+    "phone": "03-000-0000",
+    "phoneHref": "+97230000000",
+    "mobile": "050-000-0000",
+    "whatsapp": "972500000000",
+    "whatsappText": "שלום, אשמח לתאם שיחת ייעוץ",
+    "email": "office@example-law.co.il",
+    "privacyEmail": "privacy@example-law.co.il",
+    "street": "רחוב הדוגמה 1, קומה 10",
+    "city": "תל אביב-יפו",
+    "postal": "6100000",
+    "lat": 32.0853,
+    "lng": 34.7818,
+    "hours": "א׳–ה׳ 08:30–18:00",
+    "a11yCoordinator": "ישראל ישראלי",
+    "a11yPhone": "03-000-0000",
+    "a11yEmail": "office@example-law.co.il",
+    "a11yAuditDate": "03.12.2026"
+  },
+  "officeEn": {
+    "name": "Israel Israeli, Law Office",
+    "brand": "Israel Israeli",
+    "brandSub": "Law Office",
+    "lawyer": "Adv. Israel Israeli",
+    "street": "1 Example St., 10th floor",
+    "city": "Tel Aviv-Yafo, Israel",
+    "hours": "Sun–Thu 08:30–18:00 (Israel time)"
+  },
+  "social": {
+    "linkedin": "https://www.linkedin.com/",
+    "facebook": ""
+  },
+  "analytics": {
+    "_note": "מזהה GA4 (G-XXXXXXX). ריק = אין ניתוח סטטיסטי ואין באנר עוגיות פעיל מעבר להכרחי",
+    "ga4Id": ""
+  },
+  "features": {
+    "testimonials": true,
+    "cookieBannerAlways": true,
+    "_cookieNote": "true = הצגת באנר העוגיות גם בלי GA4 (להדגמה). באתר חי: false אם אין עוגיות לא-הכרחיות",
+    "_testimonialsNote": "להציג המלצות רק בהסכמה בכתב של הלקוח; false מסתיר את המדור"
+  }
+}

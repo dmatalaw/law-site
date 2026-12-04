@@ -1,0 +1,11 @@
+{
+  "name": "{{office.name}}",
+  "short_name": "{{office.brand}}",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F8F5EF",
+  "theme_color": "#0F1E33",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

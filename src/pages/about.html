@@ -1,0 +1,81 @@
+<!--meta
+{
+  "path": "/about/",
+  "lang": "he",
+  "title": "אודות המשרד",
+  "description": "הכירו את משרד עורכי הדין ישראל ישראלי: ליווי משפטי אישי בתחומי הגנת הפרטיות, נדל״ן ודיני משפחה, בשקיפות ובשפה ברורה.",
+  "heroImage": "office-hall",
+  "priority": "0.8",
+  "crumbs": [["ראשי", "/"], ["אודות", "/about/"]]
+}
+-->
+<section class="page-hero" aria-labelledby="ph-title">
+  <div class="page-hero__media">{% img office-hall | | | eager | 100vw %}</div>
+  <div class="container">
+    <p class="eyebrow">אודות המשרד</p>
+    <h1 id="ph-title">משפט, בגובה העיניים</h1>
+    <p>משרד בוטיק שמאמין שליווי משפטי טוב מתחיל בהקשבה, ממשיך בהסבר ברור ומסתיים בפתרון שמתאים לכם.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="bio-title">
+  <div class="container split">
+    <div class="reveal">
+      <!-- להחלפה בתמונת פורטרט מקצועית של עורך הדין (ראו README) -->
+      <div class="portrait-placeholder" role="img" aria-label="מקום לתמונת פורטרט של עורך הדין">
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-10 2-10 6v2h20v-2c0-4-6-6-10-6z"/></svg>
+          <strong>{{office.lawyer}}</strong>
+          <small>כאן תוצב תמונת פורטרט מקצועית</small>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">עורך הדין</p>
+      <h2 id="bio-title">{{office.lawyer}}</h2>
+      <p class="lead">חבר לשכת עורכי הדין בישראל משנת {{office.admittedYear}} (מ.ר. {{office.license}}).</p>
+      <p>[טקסט לדוגמה – להחלפה בביוגרפיה אמיתית] לאחר שנים של עבודה בתחומי המסחר והטכנולוגיה, ייסד עו״ד ישראלי את המשרד במטרה להעניק ללקוחות ליווי אישי וזמין. המשרד מתמקד בשלושה תחומים: הגנת הפרטיות, נדל״ן ודיני משפחה – תחומים שבהם ההחלטות משפיעות על החיים והעסקים של הלקוחות לשנים רבות.</p>
+      <p>לצד העבודה המשפטית, עו״ד ישראלי מרצה לעסקים ולארגונים על הגנת הפרטיות ואבטחת מידע, וכותב מאמרים להנגשת המשפט לציבור הרחב.</p>
+      <h3>השכלה והכשרה</h3>
+      <ul class="checklist">
+        <li>[להשלמה] תואר ראשון במשפטים (LL.B)</li>
+        <li>[להשלמה] הכשרה לעריכת ייפוי כוח מתמשך מטעם האפוטרופוס הכללי</li>
+        <li>[להשלמה] הכשרות מקצועיות בתחום הגנת הפרטיות ואבטחת המידע</li>
+      </ul>
+      <p class="signature">{{office.lawyer}}<small>מייסד המשרד</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy on-dark" aria-labelledby="vals-title">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">הערכים שלנו</p>
+      <h2 id="vals-title">מה אפשר לצפות מאיתנו</h2>
+    </div>
+    <div class="grid grid--3">
+      <div class="feature reveal"><h3>זמינות אמיתית</h3><p>חוזרים לכל פנייה בהקדם, ומעדכנים ביוזמתנו על כל התפתחות.</p></div>
+      <div class="feature reveal"><h3>הצעת מחיר כתובה</h3><p>לפני תחילת העבודה תקבלו הצעת שכר טרחה מפורטת, כדי שתדעו בדיוק למה לצפות.</p></div>
+      <div class="feature reveal"><h3>אמירת אמת</h3><p>נציג לכם את הסיכונים ואת הסיכויים באופן ענייני, גם כשהתשובה אינה פשוטה.</p></div>
+      <div class="feature reveal"><h3>אבטחת מידע</h3><p>תיקים דיגיטליים מוצפנים, הרשאות מוגבלות ונהלים – כפי שאנו ממליצים ללקוחותינו.</p></div>
+      <div class="feature reveal"><h3>התעדכנות מתמדת</h3><p>מעקב שוטף אחר חקיקה, פסיקה והנחיות רגולטוריות בתחומים שבהם אנו עוסקים.</p></div>
+      <div class="feature reveal"><h3>שירות בכל הארץ</h3><p>פגישות במשרד או בשיחת וידאו, וחתימה מרחוק כשהדין מאפשר זאת.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="office-title">
+  <div class="container split split--reverse">
+    <div class="split__media split__media--wide reveal">
+      {% img telaviv | מבט אווירי על חוף תל אביב-יפו והעיר | | | (max-width: 900px) 100vw, 50vw %}
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">המשרד</p>
+      <h2 id="office-title">בלב תל אביב, לשירות כל הארץ</h2>
+      <p>המשרד ממוקם ב{{office.street}}, {{office.city}}, ונגיש לאנשים עם מוגבלות. מי שמתקשה להגיע – מוזמן לפגישה בזום.</p>
+      <a class="btn btn--outline" href="/contact/">דרכי הגעה ויצירת קשר</a>
+    </div>
+  </div>
+</section>
+
+{% include cta %}

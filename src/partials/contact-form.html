@@ -1,0 +1,62 @@
+<div class="form-card" id="contact-form">
+  <h2>השאירו פרטים ונחזור אליכם</h2>
+  <p class="lead">נשמח לשמוע במה מדובר. נחזור אליכם בהקדם, בדרך כלל באותו יום עבודה.</p>
+  <form name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" data-validate novalidate>
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hp" aria-hidden="true"><label>אל תמלאו שדה זה <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="form-grid">
+      <div class="field">
+        <label for="f-name">שם מלא <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="f-name-error" maxlength="80">
+        <p class="field__error" id="f-name-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-phone">טלפון <span class="req" aria-hidden="true">*</span></label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby="f-phone-error" maxlength="20" dir="ltr">
+        <p class="field__error" id="f-phone-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-email">דוא״ל</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-email-error" maxlength="120" dir="ltr">
+        <p class="field__error" id="f-email-error" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-area">נושא הפנייה <span class="req" aria-hidden="true">*</span></label>
+        <select id="f-area" name="area" required aria-required="true" aria-describedby="f-area-error">
+          <option value="">בחרו נושא</option>
+          <option>הגנת הפרטיות / DPO</option>
+          <option>נדל״ן ומקרקעין</option>
+          <option>משפחה, צוואות וירושה</option>
+          <option>אחר</option>
+        </select>
+        <p class="field__error" id="f-area-error" aria-live="polite"></p>
+      </div>
+      <div class="field field--full">
+        <label for="f-msg">במה נוכל לעזור?</label>
+        <textarea id="f-msg" name="message" maxlength="1000" aria-describedby="f-msg-hint"></textarea>
+        <p class="field__hint" id="f-msg-hint">תיאור קצר בלבד. אנא אל תפרטו בטופס מידע רפואי, פלילי או מידע רגיש אחר – נשוחח על כך בשיחה.</p>
+      </div>
+      <div class="field field--full form-notice" id="privacy-notice">
+        <p><strong>הודעה לפי סעיף 11 לחוק הגנת הפרטיות:</strong> אינכם חייבים על פי חוק למסור את הפרטים, אך בלעדיהם לא נוכל לחזור אליכם. הפרטים ישמשו לטיפול בפנייתכם בלבד, יישמרו במאגר המשרד ויועברו רק לספקי שירות הפועלים מטעמנו (אחסון האתר וניהול הטפסים, לרבות מחוץ לישראל) לצורך זה. באפשרותכם לעיין במידע, לבקש לתקנו או למחקו. פרטים נוספים ב<a href="/privacy-policy/">מדיניות הפרטיות</a>.</p>
+      </div>
+      <div class="field field--full">
+        <label class="check" for="f-consent">
+          <input id="f-consent" name="privacy_consent" type="checkbox" value="yes" required aria-required="true" aria-describedby="f-consent-error" data-msg="consent">
+          <span>קראתי את הודעת הפרטיות ואני מאשר/ת פנייה אליי בקשר לפנייתי. <span class="req" aria-hidden="true">*</span></span>
+        </label>
+        <p class="field__error" id="f-consent-error" aria-live="polite"></p>
+      </div>
+      <div class="field field--full">
+        <label class="check" for="f-news">
+          <input id="f-news" name="newsletter_consent" type="checkbox" value="yes">
+          <span>אשמח לקבל מדי פעם עדכונים משפטיים ומאמרים בדוא״ל (רשות; ניתן להסיר בכל עת).</span>
+        </label>
+      </div>
+      <div class="field field--full">
+        <p class="form-status" role="alert"></p>
+        <button class="btn btn--gold btn--block" type="submit">שליחת הפנייה</button>
+        <p class="field__hint center">השדות המסומנים ב-<span class="req">*</span> הם שדות חובה.</p>
+      </div>
+    </div>
+  </form>
+</div>

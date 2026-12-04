@@ -1,0 +1,15 @@
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# הפניית הדומיין ללא www לגרסת www (יש לעדכן לדומיין האמיתי)
+[[redirects]]
+  from = "https://example-law.co.il/*"
+  to = "https://www.example-law.co.il/:splat"
+  status = 301
+  force = true
+
+# כותרות האבטחה מוגדרות בקובץ src/static/_headers

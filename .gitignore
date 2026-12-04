@@ -1,0 +1,11 @@
+# פלט בנייה – נוצר מחדש ע"י node build.mjs
+dist/
+
+# הגדרות מקומיות של Claude (עלולות להכיל הרשאות אישיות)
+.claude/settings.local.json
+
+# קבצי מערכת
+Thumbs.db
+desktop.ini
+.DS_Store
+node_modules/
