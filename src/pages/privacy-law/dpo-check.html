@@ -1,0 +1,100 @@
+<!--meta
+{
+  "path": "/privacy-law/dpo-check/",
+  "lang": "he",
+  "title": "בדיקת חובת מינוי ממונה על הגנת הפרטיות – 4 שאלות",
+  "h1": "בדיקת חובת מינוי ממונה על הגנת הפרטיות",
+  "description": "שאלון קצר של ארבע שאלות שנותן אינדיקציה כללית אם הארגון שלכם עשוי להיות חייב במינוי ממונה על הגנת הפרטיות (DPO) לפי תיקון 13. התשובות אינן נשמרות ואינן נשלחות.",
+  "heroImage": "privacy-phone",
+  "webPage": { "about": "ממונה על הגנת הפרטיות" },
+  "scripts": ["js/dpo-check.js"],
+  "priority": "0.8",
+  "crumbs": [["ראשי", "/"], ["הגנת הפרטיות ו-DPO", "/privacy-law/"], ["בדיקת חובת מינוי ממונה", "/privacy-law/dpo-check/"]]
+}
+-->
+<!-- TODO [ממתין לעו״ד]: לאשר את נוסח השאלות והתוצאות מול גילוי הדעת של הרשות מ-14.7.2026 לפני הפרסום -->
+<section class="page-hero" aria-labelledby="ph-title">
+  <div class="page-hero__media">{% img privacy-phone | | | eager | 100vw %}</div>
+  <div class="container">
+    <p class="eyebrow">לעסקים ולארגונים</p>
+    <h1 id="ph-title">בדיקת חובת מינוי ממונה על הגנת הפרטיות</h1>
+    <p>ארבע שאלות קצרות שנותנות אינדיקציה ראשונית אם תיקון 13 מחייב את הארגון שלכם למנות ממונה על הגנת הפרטיות (DPO).</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="quiz-title">
+  <div class="container--narrow">
+    <div class="callout">
+      <p><strong>פרטיות השאלון:</strong> השאלון פועל בדפדפן שלכם בלבד. התשובות אינן נשלחות לשרת, אינן נמדדות ב-Analytics ואינן נשמרות.</p>
+    </div>
+    <h2 id="quiz-title">ענו על ארבע השאלות</h2>
+    <form class="quiz" data-dpo-check novalidate aria-describedby="quiz-hint">
+      <p class="field__hint" id="quiz-hint">לכל שאלה בחרו "כן", "לא" או "לא בטוח", ולחצו על "הצגת התוצאה".</p>
+
+      <fieldset>
+        <legend>1. האם הארגון הוא גוף ציבורי (משרד ממשלתי, רשות מקומית, תאגיד סטטוטורי, קופת חולים, בית חולים, מוסד אקדמי) – או מעבד או מאחסן מידע עבור גוף כזה (למשל ספק ענן, מוקד שירות או מיקור חוץ)?</legend>
+        <div class="quiz__opts">
+          <label class="check"><input type="radio" name="q1" value="yes"> כן</label>
+          <label class="check"><input type="radio" name="q1" value="no"> לא</label>
+          <label class="check"><input type="radio" name="q1" value="unsure"> לא בטוח</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. האם עיקר העיסוק הוא איסוף מידע אישי לשם מסירתו לאחרים (לרבות שירותי דיוור ישיר), במאגר של יותר מ-10,000 איש?</legend>
+        <div class="quiz__opts">
+          <label class="check"><input type="radio" name="q2" value="yes"> כן</label>
+          <label class="check"><input type="radio" name="q2" value="no"> לא</label>
+          <label class="check"><input type="radio" name="q2" value="unsure"> לא בטוח</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. האם עיקר הפעילות כרוך בניטור שיטתי של אנשים בהיקף ניכר – מעקב אחר התנהגות באתרים ובאפליקציות, פרופיילינג, פרסום ממוקד, מיקום, מצלמות, מכשירים לבישים או IoT?</legend>
+        <div class="quiz__opts">
+          <label class="check"><input type="radio" name="q3" value="yes"> כן</label>
+          <label class="check"><input type="radio" name="q3" value="no"> לא</label>
+          <label class="check"><input type="radio" name="q3" value="unsure"> לא בטוח</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. האם עיקר הפעילות כולל עיבוד של מידע בעל רגישות מיוחדת (למשל רפואי, גנטי, ביומטרי או פיננסי) בהיקף ניכר?</legend>
+        <div class="quiz__opts">
+          <label class="check"><input type="radio" name="q4" value="yes"> כן</label>
+          <label class="check"><input type="radio" name="q4" value="no"> לא</label>
+          <label class="check"><input type="radio" name="q4" value="unsure"> לא בטוח</label>
+        </div>
+      </fieldset>
+
+      <p class="field__error" id="dpo-error" role="alert"></p>
+      <div class="btn-row">
+        <button class="btn btn--gold" type="submit">הצגת התוצאה</button>
+        <button class="btn btn--outline" type="reset">ניקוי התשובות</button>
+      </div>
+    </form>
+
+    <div class="quiz__result" id="dpo-result" aria-live="polite"></div>
+
+  </div>
+</section>
+
+<section class="section section--cream" aria-labelledby="dc-title">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">בחינה פרטנית</p>
+      <h2 id="dc-title">רוצים לבדוק את המקרה שלכם?</h2>
+      <p class="lead">ספרו לנו בקצרה על הארגון – תחום הפעילות ואילו סוגי מידע אתם מנהלים. אין צורך לפרט את תשובותיכם לשאלון.</p>
+      <ul class="checklist">
+        <li>שיחת היכרות לבחינת הצרכים</li>
+        <li>הצעת עבודה כתובה עם היקף ושלבים</li>
+        <li>אפשרות לחתימה על הסכם סודיות (NDA) לפני העברת מידע</li>
+      </ul>
+      <p><a href="/articles/dpo-appointment/">מי חייב למנות ממונה על הגנת הפרטיות? – המאמר המלא</a></p>
+    </div>
+    <div class="reveal">{% include contact-form %}</div>
+  </div>
+  <div class="container--narrow">
+    <p class="note center">השאלון נותן אינדיקציה כללית בלבד, אינו ייעוץ משפטי ואינו מחליף בחינה פרטנית. התשובות אינן נשמרות ואינן נשלחות.</p>
+  </div>
+</section>

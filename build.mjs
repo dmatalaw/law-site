@@ -103,6 +103,7 @@ const NAV_HE = [
   { href: '/about/', label: 'אודות' },
   { label: 'תחומי עיסוק', id: 'practice', children: [
     { href: '/privacy-law/', label: 'הגנת הפרטיות ו-DPO', desc: 'תיקון 13, ממונה פרטיות, GDPR' },
+    { href: '/privacy-law/dpo-check/', label: 'בדיקת חובת מינוי ממונה', desc: '4 שאלות · התשובות אינן נשמרות' },
     { href: '/real-estate/', label: 'נדל״ן ומקרקעין', desc: 'רכישה, מכירה, דירה מקבלן' },
     { href: '/family-law/', label: 'משפחה, צוואות וירושה', desc: 'הסכם ממון, גירושין, ייפוי כוח מתמשך' },
   ] },
@@ -139,7 +140,7 @@ function header(meta) {
       return `<li class="nav__item nav__item--has-sub${active ? ' is-active' : ''}">
         <button class="nav__link nav__subtoggle" type="button" aria-expanded="false" aria-controls="sub-${it.id}">${it.label}${ICON.chevron}</button>
         <ul class="nav__sub" id="sub-${it.id}">
-          ${it.children.map((c) => `<li><a href="${c.href}"${isActive(c.href) ? ' aria-current="page"' : ''}><span class="nav__sub-title">${c.label}</span><span class="nav__sub-desc">${c.desc}</span></a></li>`).join('')}
+          ${it.children.map((c) => `<li><a href="${c.href}"${meta.path === c.href ? ' aria-current="page"' : ''}><span class="nav__sub-title">${c.label}</span><span class="nav__sub-desc">${c.desc}</span></a></li>`).join('')}
         </ul></li>`;
     }
     const cur = !en && isActive(it.href) ? ' aria-current="page"' : '';
@@ -249,7 +250,7 @@ function widgets(meta) {
     cText: 'We use strictly necessary storage to run this site. With your consent, we will also use statistics cookies (Google Analytics) to improve it.',
     accept: 'Accept all', reject: 'Reject non-essential', settings: 'Settings', save: 'Save choices',
     nec: 'Strictly necessary', necD: 'Required for the site to work (e.g., remembering your choices). Always on.',
-    stats: 'Statistics', statsD: 'Anonymous usage measurement (Google Analytics). Loaded only with your consent.',
+    stats: 'Statistics', statsD: 'Aggregate usage measurement (Google Analytics). Loaded only with your consent.',
     policy: '/en/privacy/', policyL: 'Privacy notice',
   } : {
     call: 'חיוג', wa: 'וואטסאפ', meet: 'פגישה', waAria: 'שליחת הודעת וואטסאפ (נפתח בחלון חדש)',
@@ -260,7 +261,7 @@ function widgets(meta) {
     cText: 'אנו משתמשים באחסון הכרחי בלבד להפעלת האתר. בהסכמתכם נשתמש גם בעוגיות סטטיסטיקה (Google Analytics) לשיפור האתר.',
     accept: 'אישור הכול', reject: 'דחיית לא-הכרחיות', settings: 'הגדרות', save: 'שמירת הבחירה',
     nec: 'הכרחיות', necD: 'נדרשות לפעולת האתר (למשל זכירת הבחירות שלכם). פעילות תמיד.',
-    stats: 'סטטיסטיקה', statsD: 'מדידת שימוש אנונימית (Google Analytics). נטענת רק בהסכמתכם.',
+    stats: 'סטטיסטיקה', statsD: 'מדידת שימוש מצרפית (Google Analytics). נטענת רק בהסכמתכם.',
     policy: '/privacy-policy/', policyL: 'מדיניות הפרטיות',
   };
   const wa = en ? tokens.waLinkEn : tokens.waLink;
@@ -342,6 +343,7 @@ function jsonLd(meta, body) {
   if (meta.crumbs) {
     graph.push({ '@type': 'BreadcrumbList', itemListElement: meta.crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) });
   }
+  if (meta.webPage) graph.push({ '@type': 'WebPage', '@id': url, url, name: meta.title, description: meta.description, inLanguage: 'he-IL', about: meta.webPage.about, publisher: { '@id': `${SITE}/#org` } });
   if (meta.service) graph.push({ '@type': 'Service', name: meta.service, serviceType: meta.service, provider: { '@id': `${SITE}/#org` }, areaServed: { '@type': 'Country', name: 'Israel' }, url });
   if (meta.article) {
     graph.push({
@@ -408,6 +410,7 @@ function layout(meta, body) {
   <link rel="stylesheet" href="${assetMap['css/style.css']}">
   <script src="${assetMap['js/prefs.js']}"></script>
   <script src="${assetMap['js/main.js']}" defer></script>
+  ${(meta.scripts || []).map((s) => `<script src="${assetMap[s]}" defer></script>`).join('\n  ')}
   ${jsonLd(meta, body)}
 </head>
 <body class="${meta.bodyClass || ''}" data-ga="${esc(cfg.analytics.ga4Id || '')}" data-banner="${showBanner ? '1' : '0'}" data-demo="${DEMO ? '1' : '0'}">
@@ -433,6 +436,10 @@ for (const f of walk(join(SRC, 'pages')).filter((p) => p.endsWith('.html'))) {
   let body = raw.slice(m[0].length);
   if (!cfg.features.testimonials) body = body.replace(/<!--testimonials-->[\s\S]*?<!--\/testimonials-->/g, '');
   body = body.replace(/\{%\s*include\s+([\w-]+)\s*%\}/g, (_, n) => readFileSync(join(SRC, 'partials', `${n}.html`), 'utf8'));
+  // <li data-requires="office.x"> – מושמט כשהשדה ב-site.config.json ריק
+  body = body.replace(/<li data-requires="([\w.]+)">[\s\S]*?<\/li>\s*/g, (m, k) => (tokens[k] ? m.replace(/ data-requires="[\w.]+"/, '') : ''));
+  // הערות HTML (כולל TODO פנימיים) לא מתפרסמות
+  body = body.replace(/<!--[\s\S]*?-->\s*/g, '');
   body = fill(imgShortcode(body));
   const html = withBase(fill(layout(meta, body)));
   const out = meta.path.endsWith('.html') ? join(DIST, meta.path) : join(DIST, meta.path, 'index.html');
