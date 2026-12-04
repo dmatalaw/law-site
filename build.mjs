@@ -106,6 +106,7 @@ const NAV_HE = [
     { href: '/privacy-law/dpo-check/', label: 'בדיקת חובת מינוי ממונה', desc: '4 שאלות · התשובות אינן נשמרות' },
     { href: '/real-estate/', label: 'נדל״ן ומקרקעין', desc: 'רכישה, מכירה, דירה מקבלן' },
     { href: '/family-law/', label: 'משפחה, צוואות וירושה', desc: 'הסכם ממון, גירושין, ייפוי כוח מתמשך' },
+    { href: '/litigation/', label: 'ליטיגציה ובוררות', desc: 'תביעות אזרחיות ומסחריות, בוררות, ערעורים' },
   ] },
   { href: '/articles/', label: 'מאמרים' },
   { href: '/contact/', label: 'צור קשר' },
@@ -188,7 +189,7 @@ function footer(meta) {
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <a class="logo logo--light" href="/en/">${LOGO_MARK}<span class="logo__text"><span class="logo__name">${E.brand}</span><span class="logo__sub">${E.brandSub}</span></span></a>
-      <p>Data protection &amp; privacy (DPO services), real estate, and family law. Personal, discreet and transparent legal counsel.</p>
+      <p>Data protection &amp; privacy (DPO services), real estate, family law, litigation and arbitration. Personal, discreet and transparent legal counsel.</p>
     </div>
     <div><h2 class="site-footer__title">Contact</h2><ul class="site-footer__list">
       <li>${ICON.pin}<span>${E.street}, ${E.city}</span></li>
@@ -212,13 +213,14 @@ function footer(meta) {
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <a class="logo logo--light" href="/">${LOGO_MARK}<span class="logo__text"><span class="logo__name">${O.brand}</span><span class="logo__sub">${O.brandSub}</span></span></a>
-      <p>הגנת הפרטיות ושירותי DPO, נדל״ן ודיני משפחה. ליווי משפטי אישי, דיסקרטי ושקוף – מהשיחה הראשונה ועד סיום הטיפול.</p>
+      <p>הגנת הפרטיות ושירותי DPO, נדל״ן, דיני משפחה, ליטיגציה ובוררות. ליווי משפטי אישי, דיסקרטי ושקוף – מהשיחה הראשונה ועד סיום הטיפול.</p>
       ${cfg.social.linkedin ? `<a class="site-footer__social" href="${cfg.social.linkedin}" rel="noopener" target="_blank">${ICON.linkedin}<span>LinkedIn<span class="sr-only"> (נפתח בחלון חדש)</span></span></a>` : ''}
     </div>
     <div><h2 class="site-footer__title">תחומי עיסוק</h2><ul class="site-footer__list site-footer__list--plain">
       <li><a href="/privacy-law/">הגנת הפרטיות ו-DPO</a></li>
       <li><a href="/real-estate/">נדל״ן ומקרקעין</a></li>
       <li><a href="/family-law/">משפחה, צוואות וירושה</a></li>
+      <li><a href="/litigation/">ליטיגציה ובוררות</a></li>
       <li><a href="/articles/">מאמרים ומידע</a></li></ul></div>
     <div><h2 class="site-footer__title">יצירת קשר</h2><ul class="site-footer__list">
       <li>${ICON.pin}<a href="${esc(tokens.mapsLink)}" rel="noopener" target="_blank">${O.street}, ${O.city}<span class="sr-only"> (נפתח במפות Google)</span></a></li>
@@ -322,7 +324,7 @@ const ORG = {
   geo: { '@type': 'GeoCoordinates', latitude: O.lat, longitude: O.lng },
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:30', closes: '18:00' }],
   areaServed: { '@type': 'Country', name: 'Israel' },
-  knowsAbout: ['הגנת הפרטיות', 'ממונה על הגנת הפרטיות (DPO)', 'GDPR', 'דיני מקרקעין', 'דיני משפחה', 'צוואות וירושות', 'ייפוי כוח מתמשך'],
+  knowsAbout: ['הגנת הפרטיות', 'ממונה על הגנת הפרטיות (DPO)', 'GDPR', 'דיני מקרקעין', 'דיני משפחה', 'צוואות וירושות', 'ייפוי כוח מתמשך', 'ליטיגציה אזרחית ומסחרית', 'בוררות'],
   knowsLanguage: ['he', 'en'],
   sameAs: Object.values(cfg.social).filter((v) => v && !v.startsWith('_')),
 };
