@@ -48,6 +48,13 @@
     document.addEventListener('click', (e) => { if (!item.contains(e.target) && window.innerWidth > 1080) close(); });
   });
 
+  /* ---------- Hero slideshow pause (WCAG 2.2.2) ---------- */
+  $$('[data-hero-pause]').forEach((b) => b.addEventListener('click', () => {
+    const paused = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(paused));
+    b.closest('.hero').classList.toggle('is-paused', paused);
+  }));
+
   /* ---------- Reveal on scroll ---------- */
   const reveals = $$('.reveal');
   if ('IntersectionObserver' in window && !html.classList.contains('a11y-motion')) {

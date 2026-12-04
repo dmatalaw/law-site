@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -30,6 +32,16 @@ jobs:
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
           DEMO: "1"
+      # גרסאות קודמות נשמרות לצפייה בתת-תיקייה (למשל /v1/)
+      - name: Build archived versions
+        run: |
+          for v in v1; do
+            git worktree add "../site-$v" "$v"
+            (cd "../site-$v" && BASE_PATH="${{ steps.pages.outputs.base_path }}/$v" DEMO=1 node build.mjs)
+            mkdir -p "dist/$v"
+            cp -r "../site-$v/dist/." "dist/$v/"
+            rm -f "dist/$v/robots.txt" "dist/$v/sitemap.xml" "dist/$v/.nojekyll"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

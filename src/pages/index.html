@@ -3,63 +3,72 @@
   "path": "/",
   "lang": "he",
   "title": "משרד עורכי דין ישראל ישראלי | הגנת הפרטיות ו-DPO, נדל״ן ודיני משפחה",
-  "description": "משרד עורכי דין לליווי משפטי אישי: הגנת הפרטיות ושירותי ממונה פרטיות (DPO) לעסקים, עסקאות נדל״ן, הסכמי ממון, צוואות וייפוי כוח מתמשך. שירות בכל הארץ.",
-  "heroImage": "hero-library",
+  "description": "משרד עורכי דין בתל אביב לליווי משפטי אישי: הגנת הפרטיות ושירותי ממונה פרטיות (DPO) לעסקים, עסקאות נדל״ן, הסכמי ממון, צוואות וייפוי כוח מתמשך. שירות בכל הארץ.",
+  "heroImage": "tlv-night",
   "alternates": [["he", "/"], ["en", "/en/"], ["x-default", "/"]],
   "bodyClass": "page-home"
 }
 -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__media">{% img hero-library | | | eager | 100vw %}</div>
+<section class="hero hero--slides" aria-labelledby="hero-title">
+  <div class="hero__media">
+    <div class="hero__slide">{% img tlv-night | | | eager | 100vw %}</div>
+    <div class="hero__slide">{% img yacht | | | | 100vw %}</div>
+    <div class="hero__slide">{% img jet | | | | 100vw %}</div>
+  </div>
   <div class="container">
     <div class="hero__content">
-      <p class="eyebrow">משרד עורכי דין · שירות בכל הארץ</p>
-      <h1 id="hero-title">ליווי משפטי אישי,<br><em>בקפידה ובדיסקרטיות</em></h1>
-      <p class="hero__lead">הגנת הפרטיות ושירותי DPO לעסקים, עסקאות נדל״ן ודיני משפחה. אנחנו מסבירים בשפה פשוטה, בונים יחד תוכנית פעולה ומלווים אתכם עד הסוף.</p>
+      <p class="eyebrow">משרד עורכי דין · תל אביב · שירות בכל הארץ</p>
+      <h1 id="hero-title">ההחלטות החשובות שלכם<br><em>בידיים אחראיות</em></h1>
+      <p class="hero__lead">פרטיות ומידע לעסקים, עסקאות נדל״ן ודיני משפחה. עורך הדין עצמו מלווה אתכם – בשפה ברורה, בדיסקרטיות ובקצב שלכם, מהפגישה הראשונה ועד החתימה האחרונה.</p>
       <div class="btn-row">
         <a class="btn btn--gold" href="/contact/">לתיאום פגישת ייעוץ</a>
         <a class="btn btn--outline-light" href="#practice">לתחומי העיסוק</a>
       </div>
       <ul class="hero__trust" aria-label="עקרונות העבודה">
-        <li>חבר לשכת עורכי הדין משנת {{office.admittedYear}}</li>
-        <li>שקיפות מלאה בשכר הטרחה</li>
+        <li>ליווי אישי של עורך הדין</li>
+        <li>הצעת שכר טרחה כתובה מראש</li>
         <li>פגישות במשרד או בזום</li>
-        <li>שירות בעברית ובאנגלית</li>
+        <li>עברית · English</li>
       </ul>
     </div>
   </div>
+  <button class="hero__pause" type="button" aria-pressed="false" data-hero-pause>
+    <span class="sr-only">השהיית החלפת תמונות הרקע</span>
+    <svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    <svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>
+  </button>
 </section>
 
 <section class="section section--cream" id="practice" aria-labelledby="practice-title">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <p class="eyebrow">תחומי עיסוק</p>
-      <h2 id="practice-title">שלושה תחומים, מחויבות אחת</h2>
-      <p class="lead">התמקדות בתחומים מוגדרים מאפשרת לנו להעמיק, להתעדכן באופן שוטף ולתת לכל תיק את תשומת הלב שהוא צריך.</p>
+      <h2 id="practice-title">שלושה תחומים. עומק מקצועי בכל אחד מהם.</h2>
+      <p class="lead">בחרנו להתמקד בתחומים שבהם החלטה אחת יכולה להשפיע על עסק, על נכס או על משפחה לשנים רבות – ושם אנחנו משקיעים את מלוא תשומת הלב.</p>
     </div>
     <div class="grid grid--3">
       <a class="practice-card practice-card--featured reveal" href="/privacy-law/" data-badge="תחום הדגל">
-        <div class="practice-card__media">{% img privacy-padlock | | | | (max-width: 700px) 100vw, 33vw %}</div>
+        <div class="practice-card__media">{% img privacy-phone | | | | (max-width: 700px) 100vw, 33vw %}</div>
         <div class="practice-card__body">
           <p class="practice-card__tag">לעסקים ולארגונים</p>
           <h3>הגנת הפרטיות ו-DPO</h3>
-          <p>היערכות לתיקון 13 לחוק הגנת הפרטיות, שירותי ממונה על הגנת הפרטיות במיקור חוץ, GDPR וטיפול באירועי אבטחה.</p>
+          <p>היערכות לתיקון 13, ממונה על הגנת הפרטיות במיקור חוץ, התאמה ל-GDPR וליווי באירועי אבטחת מידע.</p>
           <ul>
             <li>ממונה הגנת פרטיות (DPO) חיצוני</li>
             <li>מדיניות פרטיות ונהלי אבטחת מידע</li>
-            <li>הסכמי עיבוד מידע וספקים</li>
+            <li>הסכמי עיבוד מידע מול ספקים</li>
           </ul>
           <span class="practice-card__more">לפרטים נוספים</span>
         </div>
       </a>
       <a class="practice-card reveal" href="/real-estate/">
-        <div class="practice-card__media">{% img realestate-keys | | | | (max-width: 700px) 100vw, 33vw %}</div>
+        <div class="practice-card__media">{% img tlv-towers | | | | (max-width: 700px) 100vw, 33vw %}</div>
         <div class="practice-card__body">
           <p class="practice-card__tag">לפרטיים ולמשקיעים</p>
           <h3>נדל״ן ומקרקעין</h3>
-          <p>ליווי מלא בקנייה ובמכירה של דירות, רכישה מקבלן, בדיקות משפטיות, מיסוי מקרקעין ורישום בטאבו.</p>
+          <p>קנייה ומכירה של דירות, רכישה מקבלן במגדלים ובפרויקטים חדשים, בדיקות משפטיות, מיסוי מקרקעין ורישום.</p>
           <ul>
-            <li>קנייה ומכירה של דירה יד שנייה</li>
+            <li>דירה יד שנייה – קנייה ומכירה</li>
             <li>רכישת דירה מקבלן</li>
             <li>מתנות והעברות בין קרובים</li>
           </ul>
@@ -71,10 +80,10 @@
         <div class="practice-card__body">
           <p class="practice-card__tag">למשפחות ולבני זוג</p>
           <h3>משפחה, צוואות וירושה</h3>
-          <p>הסכמי ממון, גירושין בהסכמה, צוואות, צווי ירושה וייפוי כוח מתמשך – ברגישות, בדיסקרטיות ובראייה לטווח ארוך.</p>
+          <p>הסכמי ממון, גירושין בהסכמה, צוואות, ירושה וייפוי כוח מתמשך – ברגישות ובראייה לטווח ארוך.</p>
           <ul>
             <li>הסכם ממון והסכם גירושין</li>
-            <li>עריכת צוואה וצו ירושה</li>
+            <li>צוואה וצו ירושה</li>
             <li>ייפוי כוח מתמשך</li>
           </ul>
           <span class="practice-card__more">לפרטים נוספים</span>
@@ -87,18 +96,18 @@
 <section class="section" aria-labelledby="about-title">
   <div class="container split">
     <div class="split__media reveal">
-      {% img books | ספרייה משפטית בארון עץ עם דלתות זכוכית | | | (max-width: 900px) 100vw, 50vw %}
-      <p class="split__caption"><strong>מ-{{office.admittedYear}}</strong>חבר לשכת עורכי הדין בישראל</p>
+      {% img lawyer-woman-2 | אשת מקצוע מחייכת בז׳קט כחול בלובי משרדים | | | (max-width: 900px) 100vw, 50vw %}
+      <p class="split__caption"><strong>אחד על אחד</strong>מי שפוגש אתכם הוא מי שמטפל בתיק</p>
     </div>
     <div class="reveal">
       <p class="eyebrow">אודות המשרד</p>
-      <h2 id="about-title">עורך הדין שלכם – לא רק בשם</h2>
-      <p class="lead">במשרד שלנו, מי שנפגש איתכם בפגישה הראשונה הוא מי שמטפל בתיק. בלי העברות, בלי "מתמחה שיחזור אליכם".</p>
-      <p>המשרד נוסד מתוך אמונה שליווי משפטי טוב מתחיל בהקשבה. אנו משלבים ידע משפטי מעמיק עם הבנה של העולם העסקי והטכנולוגי – ומקפידים להסביר כל צעד בשפה ברורה, כדי שתוכלו לקבל החלטות מושכלות.</p>
+      <h2 id="about-title">משרד בוטיק. יחס אישי. תשובות ברורות.</h2>
+      <p class="lead">אצלנו אין "מתמחה שיחזור אליכם". עורך הדין שאיתו נפגשתם הוא זה שמנתח, מנסח, מנהל את המשא ומתן – ועונה לטלפון.</p>
+      <p>אנחנו משלבים ידע משפטי עם הבנה של עולם העסקים והטכנולוגיה, ומקפידים להסביר כל צעד בשפה פשוטה. כך תוכלו לקבל החלטות מושכלות – בעסק, בנכס ובמשפחה.</p>
       <ul class="checklist">
-        <li>ליווי צמוד של עורך הדין לאורך כל הדרך</li>
+        <li>ליווי של עורך הדין לאורך כל הדרך</li>
         <li>הצעת שכר טרחה כתובה ומפורטת מראש</li>
-        <li>עדכון שוטף על כל התפתחות בתיק</li>
+        <li>עדכון שוטף ביוזמתנו על כל התפתחות</li>
       </ul>
       <a class="btn btn--outline" href="/about/">להכיר את המשרד</a>
     </div>
@@ -109,7 +118,7 @@
   <div class="container">
     <div class="section-head section-head--center reveal">
       <p class="eyebrow">איך אנחנו עובדים</p>
-      <h2 id="values-title">העקרונות שמנחים אותנו</h2>
+      <h2 id="values-title">ארבעה עקרונות, בכל תיק</h2>
     </div>
     <div class="grid grid--4">
       <div class="feature reveal">
@@ -120,18 +129,73 @@
       <div class="feature reveal">
         <div class="feature__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm-1 15-4-4 1.4-1.4L11 13.2l5.6-5.6L18 9l-7 7z"/></svg></div>
         <h3>דיסקרטיות</h3>
-        <p>חיסיון עורך דין–לקוח ואבטחת מידע קפדנית – גם במשרד, גם בענן.</p>
+        <p>חיסיון עורך דין–לקוח ואבטחת מידע קפדנית – במשרד ובענן, כפי שאנו ממליצים ללקוחותינו.</p>
       </div>
       <div class="feature reveal">
         <div class="feature__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
         <h3>שקיפות</h3>
-        <p>הצעת שכר טרחה כתובה מראש, בלי הפתעות ובלי סעיפים נסתרים.</p>
+        <p>הצעת שכר טרחה כתובה לפני תחילת העבודה – בלי הפתעות ובלי סעיפים נסתרים.</p>
       </div>
       <div class="feature reveal">
         <div class="feature__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg></div>
         <h3>שפה ברורה</h3>
-        <p>הסברים פשוטים ומעשיים, כדי שתבינו כל מסמך לפני שאתם חותמים עליו.</p>
+        <p>תבינו כל מסמך לפני שאתם חותמים עליו – ותדעו מה הצעד הבא.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="aud-title">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">למי אנחנו עובדים</p>
+      <h2 id="aud-title">לקוחות עסקיים ופרטיים</h2>
+    </div>
+    <div class="audience">
+      <article class="audience__card reveal">
+        {% img lawyer-man-1 | איש מקצוע מחייך בחליפה כהה ועניבה | | | (max-width: 520px) 100vw, 220px %}
+        <div class="audience__body">
+          <h3>לעסקים ולחברות</h3>
+          <p>ליווי שוטף בנושאי פרטיות ומידע – מהשאלה הראשונה של צוות המוצר ועד הדיווח לרשות.</p>
+          <ul>
+            <li>DPO חיצוני וריטיינר חודשי</li>
+            <li>מדיניות, נהלים והדרכות לצוות</li>
+            <li>חוזים מול ספקים ולקוחות</li>
+          </ul>
+          <a class="btn btn--navy" href="/privacy-law/">שירותים לעסקים</a>
+        </div>
+      </article>
+      <article class="audience__card reveal">
+        {% img lawyer-woman-3 | אשת מקצוע מחייכת במשקפיים ובז׳קט כחול | | | (max-width: 520px) 100vw, 220px %}
+        <div class="audience__body">
+          <h3>לפרטיים ולמשפחות</h3>
+          <p>רגעים גדולים בחיים – דירה חדשה, נישואין, תכנון העתיד – עם מי שמסביר ושומר עליכם.</p>
+          <ul>
+            <li>רכישה ומכירה של דירה</li>
+            <li>הסכם ממון וצוואה</li>
+            <li>ייפוי כוח מתמשך</li>
+          </ul>
+          <a class="btn btn--navy" href="/real-estate/">שירותים לפרטיים</a>
+        </div>
+      </article>
+    </div>
+    <p class="photo-note">התמונות באתר הן תמונות אווירה להמחשה בלבד.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="city-title">
+  <div class="band__media">{% img tlv-day | | | | 100vw %}</div>
+  <div class="container">
+    <div class="band__content reveal">
+      <p class="eyebrow">המשרד</p>
+      <h2 id="city-title">בלב תל אביב. לשירות כל הארץ.</h2>
+      <p>פגישה במשרד, בשיחת וידאו או בחתימה מרחוק כשהדין מאפשר זאת – אתם בוחרים את הדרך הנוחה לכם.</p>
+      <ul class="band__stats">
+        <li><strong>3</strong>תחומי התמחות</li>
+        <li><strong>2</strong>שפות שירות</li>
+        <li><strong>1</strong>עורך דין מלווה לאורך כל הדרך</li>
+      </ul>
+      <a class="btn btn--gold" href="/contact/">דרכי הגעה ויצירת קשר</a>
     </div>
   </div>
 </section>
@@ -152,7 +216,7 @@
 </section>
 
 <!--testimonials-->
-<section class="section" aria-labelledby="t-title">
+<section class="section section--black" aria-labelledby="t-title">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <p class="eyebrow">לקוחות מספרים</p>
@@ -177,31 +241,31 @@
 </section>
 <!--/testimonials-->
 
-<section class="section section--cream" aria-labelledby="articles-title">
+<section class="section" aria-labelledby="articles-title">
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">מידע משפטי</p>
-      <h2 id="articles-title">מאמרים אחרונים</h2>
+      <h2 id="articles-title">מאמרים חדשים</h2>
     </div>
     <div class="grid grid--3">
-      <a class="article-card reveal" href="/articles/amendment-13/">
-        <div class="article-card__media">{% img privacy-phone | | | | (max-width: 700px) 100vw, 33vw %}</div>
-        <div class="article-card__body"><p class="article-card__meta">הגנת הפרטיות</p><h3>תיקון 13 לחוק הגנת הפרטיות: מה עסקים צריכים לעשות עכשיו</h3><p>הסמכויות החדשות של הרשות, חובת מינוי ממונה ורשימת פעולות מעשית.</p><span class="article-card__more">לקריאה ←</span></div>
+      <a class="article-card reveal" href="/articles/dpo-appointment/">
+        <div class="article-card__media">{% img docs-review | | | | (max-width: 700px) 100vw, 33vw %}</div>
+        <div class="article-card__body"><p class="article-card__meta">הגנת הפרטיות</p><h3>מינוי DPO – מי חייב?</h3><p>מי נדרש למנות ממונה על הגנת הפרטיות לפי תיקון 13, מה תפקידו ואיך בוחרים.</p><span class="article-card__more">לקריאה ←</span></div>
       </a>
-      <a class="article-card reveal" href="/articles/buying-from-developer/">
+      <a class="article-card reveal" href="/articles/caveat-guide/">
         <div class="article-card__media">{% img realestate-houses | | | | (max-width: 700px) 100vw, 33vw %}</div>
-        <div class="article-card__body"><p class="article-card__meta">נדל״ן</p><h3>קונים דירה מקבלן? 8 דברים לבדוק לפני החתימה</h3><p>ערבות חוק מכר, מפרט, לוח זמנים, הצמדה למדד ועוד.</p><span class="article-card__more">לקריאה ←</span></div>
+        <div class="article-card__body"><p class="article-card__meta">נדל״ן</p><h3>הערת אזהרה – מדריך</h3><p>מה הערת אזהרה מגינה עליו, מתי רושמים אותה ומה בודקים לפני שמשלמים.</p><span class="article-card__more">לקריאה ←</span></div>
       </a>
-      <a class="article-card reveal" href="/articles/lasting-power-of-attorney/">
-        <div class="article-card__media">{% img couple-signing | | | | (max-width: 700px) 100vw, 33vw %}</div>
-        <div class="article-card__body"><p class="article-card__meta">משפחה</p><h3>ייפוי כוח מתמשך: למה כדאי לערוך אותו כבר היום</h3><p>מה זה, למי זה מתאים ואיך שומרים על השליטה בחיים שלכם.</p><span class="article-card__more">לקריאה ←</span></div>
+      <a class="article-card reveal" href="/articles/cyber-incident-72-hours/">
+        <div class="article-card__media">{% img privacy-padlock | | | | (max-width: 700px) 100vw, 33vw %}</div>
+        <div class="article-card__body"><p class="article-card__meta">הגנת הפרטיות</p><h3>אירוע סייבר – 72 השעות הראשונות</h3><p>צעד אחר צעד: בלימה, תיעוד, ייעוץ משפטי ודיווח לרשות ולנפגעים.</p><span class="article-card__more">לקריאה ←</span></div>
       </a>
     </div>
     <p class="center mt-2"><a class="btn btn--outline" href="/articles/">לכל המאמרים</a></p>
   </div>
 </section>
 
-<section class="section" aria-labelledby="faq-title">
+<section class="section section--cream" aria-labelledby="faq-title">
   <div class="container--narrow">
     <div class="section-head section-head--center reveal">
       <p class="eyebrow">שאלות נפוצות</p>
@@ -222,18 +286,18 @@
       </details>
       <details class="faq">
         <summary>האם הפנייה דרך האתר חסויה?</summary>
-        <div class="faq__a"><p>אנו שומרים על סודיות מלאה בכל פנייה. עם זאת, יחסי עורך דין–לקוח נוצרים רק לאחר הסכמה על ההתקשרות, ולכן מומלץ לא לפרט בטופס מידע רגיש – נשוחח על הפרטים בשיחה.</p></div>
+        <div class="faq__a"><p>אנו שומרים על סודיות בכל פנייה. עם זאת, יחסי עורך דין–לקוח נוצרים רק לאחר הסכמה על ההתקשרות, ולכן מומלץ לא לפרט בטופס מידע רגיש – נשוחח על הפרטים בשיחה.</p></div>
       </details>
     </div>
   </div>
 </section>
 
-<section class="section section--cream" id="contact" aria-labelledby="contact-title">
+<section class="section" id="contact" aria-labelledby="contact-title">
   <div class="container contact-grid">
     <div class="reveal">
       <p class="eyebrow">יצירת קשר</p>
-      <h2 id="contact-title">נשמח לעמוד לרשותכם</h2>
-      <p class="lead">התקשרו, שלחו הודעת וואטסאפ או השאירו פרטים – ונחזור אליכם בהקדם.</p>
+      <h2 id="contact-title">נשמח לשמוע מכם</h2>
+      <p class="lead">התקשרו, שלחו הודעת וואטסאפ או השאירו פרטים – ונחזור אליכם בהקדם, בדרך כלל עד סוף יום העבודה הבא.</p>
       <ul class="contact-info">
         <li><span class="contact-info__icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><span><strong>טלפון</strong><a href="tel:{{office.phoneHref}}" dir="ltr">{{office.phone}}</a></span></li>
         <li><span class="contact-info__icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span><span><strong>דוא״ל</strong><a href="mailto:{{office.email}}">{{office.email}}</a></span></li>

@@ -127,7 +127,7 @@ const ICON = {
   chevron: '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>',
   linkedin: '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h14zM8.3 18.3V10H5.7v8.3h2.6zM7 8.8a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm11.3 9.5v-4.6c0-2.4-.5-4.2-3.3-4.2-1.3 0-2.2.7-2.6 1.4V10h-2.5v8.3h2.6v-4.1c0-1.1.2-2.1 1.5-2.1s1.4 1.3 1.4 2.2v4h2.9z"/></svg>',
 };
-const LOGO_MARK = `<svg class="logo__mark" aria-hidden="true" viewBox="0 0 48 48" width="44" height="44"><rect x="1" y="1" width="46" height="46" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M10 14h28v2.5H10zM12 18h24v1.5H12zM14 21h3v14h-3zM22.5 21h3v14h-3zM31 21h3v14h-3zM12 36.5h24V38H12zM10 39.5h28V42H10zM24 6l15 6.5H9z"/></svg>`;
+const LOGO_MARK = `<svg class="logo__mark" aria-hidden="true" viewBox="0 0 48 48" width="44" height="44"><rect x="1" y="1" width="46" height="46" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.5" y="4.5" width="39" height="39" rx="1.5" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6"/><path fill="currentColor" d="M9.5 13.2h7.2l7.6 16.3 7.1-16.3h7.1v1.3h-2.2v18.9h2.2v1.3h-8.8v-1.3h2.1V17.2l-7.7 17.5h-1.1l-8.3-17.9v16.6h2.3v1.3H9.5v-1.3h2.2V14.5H9.5z"/></svg>`;
 
 function header(meta) {
   const en = meta.lang === 'en';
@@ -201,7 +201,7 @@ function footer(meta) {
       <li><button type="button" class="linklike" data-cookie-settings>Cookie settings</button></li></ul></div>
   </div>
   <div class="container site-footer__bottom">
-    <p>${E.lawyer}, Israel Bar License No. ${O.license}. The content of this website is general information only and does not constitute legal advice or create an attorney–client relationship.</p>
+    <p>${E.lawyer}. The content of this website is general information only and does not constitute legal advice or create an attorney–client relationship.</p>
     <p>© ${new Date().getFullYear()} ${E.name}. Photos: Unsplash.</p>
   </div>
 </footer>`;
@@ -232,7 +232,7 @@ function footer(meta) {
       <li><a href="/en/" lang="en" hreflang="en">English</a></li></ul></div>
   </div>
   <div class="container site-footer__bottom">
-    <p>${O.lawyer}, מ.ר. ${O.license}. האמור באתר הוא מידע כללי בלבד ואינו מהווה ייעוץ משפטי או תחליף לו. אין בפנייה דרך האתר כדי ליצור יחסי עורך דין–לקוח.</p>
+    <p>${O.lawyer}. האמור באתר הוא מידע כללי בלבד ואינו מהווה ייעוץ משפטי או תחליף לו. אין בפנייה דרך האתר כדי ליצור יחסי עורך דין–לקוח.</p>
     <p>© ${new Date().getFullYear()} ${O.name}. כל הזכויות שמורות. צילומים: Unsplash.</p>
   </div>
 </footer>`;
