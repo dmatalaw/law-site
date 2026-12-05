@@ -59,7 +59,11 @@
   const reveals = $$('.reveal');
   if ('IntersectionObserver' in window && !html.classList.contains('a11y-motion')) {
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      el.classList.add('is-visible'); io.unobserve(el);
+      // v4: drop the stagger delay once revealed, so hover/focus respond immediately
+      setTimeout(() => el.classList.add('is-settled'), 1000);
     }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     reveals.forEach((el) => io.observe(el));
   } else reveals.forEach((el) => el.classList.add('is-visible'));
