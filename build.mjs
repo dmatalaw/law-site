@@ -310,6 +310,28 @@ function widgets(meta) {
 }
 
 /* ---------- structured data ---------- */
+const KNOWS = ['הגנת הפרטיות', 'ממונה על הגנת הפרטיות (DPO)', 'GDPR', 'דיני מקרקעין', 'דיני משפחה', 'צוואות וירושות', 'ייפוי כוח מתמשך', 'ליטיגציה אזרחית ומסחרית', 'בוררות'];
+// v4.1: עורך הדין כישות נפרדת (E-E-A-T) – מחבר המאמרים ומי שמטפל בתיק
+const PERSON = {
+  '@type': 'Person',
+  '@id': `${SITE}/#lawyer`,
+  name: O.lawyer.replace(/^עו״ד\s*/, ''),
+  alternateName: E.lawyer.replace(/^Adv\.\s*/, ''),
+  honorificPrefix: 'עו״ד',
+  jobTitle: 'עורך דין',
+  url: `${SITE}/about/`,
+  worksFor: { '@id': `${SITE}/#org` },
+  memberOf: { '@type': 'Organization', name: 'לשכת עורכי הדין בישראל', url: 'https://www.israelbar.org.il/' },
+  knowsAbout: KNOWS,
+  knowsLanguage: ['he', 'en'],
+  sameAs: Object.values(cfg.social).filter((v) => v && !v.startsWith('_')),
+};
+const SERVICES = [
+  ['הגנת הפרטיות ושירותי ממונה על הגנת הפרטיות (DPO)', '/privacy-law/'],
+  ['נדל״ן ומקרקעין', '/real-estate/'],
+  ['משפחה, צוואות וירושה', '/family-law/'],
+  ['ליטיגציה ובוררות', '/litigation/'],
+];
 const ORG = {
   '@type': ['LegalService', 'Attorney'],
   '@id': `${SITE}/#org`,
@@ -324,7 +346,11 @@ const ORG = {
   geo: { '@type': 'GeoCoordinates', latitude: O.lat, longitude: O.lng },
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:30', closes: '18:00' }],
   areaServed: { '@type': 'Country', name: 'Israel' },
-  knowsAbout: ['הגנת הפרטיות', 'ממונה על הגנת הפרטיות (DPO)', 'GDPR', 'דיני מקרקעין', 'דיני משפחה', 'צוואות וירושות', 'ייפוי כוח מתמשך', 'ליטיגציה אזרחית ומסחרית', 'בוררות'],
+  description: 'משרד עורכי דין בתל אביב-יפו שבו עורך הדין עצמו מטפל בתיק: הגנת הפרטיות ושירותי ממונה על הגנת הפרטיות (DPO) לעסקים, עסקאות נדל״ן, דיני משפחה, צוואות וייפוי כוח מתמשך, ליטיגציה ובוררות. שירות בכל הארץ, בעברית ובאנגלית.',
+  founder: { '@id': `${SITE}/#lawyer` },
+  employee: { '@id': `${SITE}/#lawyer` },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'תחומי עיסוק', itemListElement: SERVICES.map(([name, path]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, url: SITE + path } })) },
+  knowsAbout: KNOWS,
   knowsLanguage: ['he', 'en'],
   sameAs: Object.values(cfg.social).filter((v) => v && !v.startsWith('_')),
 };
@@ -340,19 +366,21 @@ function faqFromBody(body) {
 
 function jsonLd(meta, body) {
   const url = SITE + meta.path;
-  const graph = [ORG];
+  const lang = meta.lang === 'en' ? 'en' : 'he-IL';
+  const graph = [ORG, PERSON];
+  if (meta.path === '/about/') graph.push({ '@type': 'ProfilePage', '@id': url, url, name: meta.title, inLanguage: lang, mainEntity: { '@id': `${SITE}/#lawyer` } });
   if (meta.path === '/') graph.push({ '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: O.name, inLanguage: 'he-IL', publisher: { '@id': `${SITE}/#org` } });
   if (meta.crumbs) {
     graph.push({ '@type': 'BreadcrumbList', itemListElement: meta.crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) });
   }
-  if (meta.webPage) graph.push({ '@type': 'WebPage', '@id': url, url, name: meta.title, description: meta.description, inLanguage: 'he-IL', about: meta.webPage.about, publisher: { '@id': `${SITE}/#org` } });
-  if (meta.service) graph.push({ '@type': 'Service', name: meta.service, serviceType: meta.service, provider: { '@id': `${SITE}/#org` }, areaServed: { '@type': 'Country', name: 'Israel' }, url });
+  if (meta.webPage) graph.push({ '@type': 'WebPage', '@id': url, url, name: meta.title, description: meta.description, inLanguage: lang, about: meta.webPage.about, publisher: { '@id': `${SITE}/#org` } });
+  if (meta.service) graph.push({ '@type': 'Service', name: meta.service, serviceType: meta.service, description: meta.description, provider: { '@id': `${SITE}/#org` }, areaServed: { '@type': 'Country', name: 'Israel' }, availableLanguage: ['he', 'en'], url });
   if (meta.article) {
     graph.push({
-      '@type': 'Article', headline: meta.h1 || meta.title, description: meta.description, inLanguage: 'he-IL',
+      '@type': 'Article', headline: meta.h1 || meta.title, description: meta.description, inLanguage: lang,
       datePublished: meta.article.published, dateModified: meta.article.modified || meta.article.published,
       image: `${SITE}/assets/img/${meta.article.image}-1600.webp`,
-      author: { '@type': 'Person', name: O.lawyer, worksFor: { '@id': `${SITE}/#org` } },
+      author: { '@id': `${SITE}/#lawyer` },
       publisher: { '@id': `${SITE}/#org` }, mainEntityOfPage: url,
     });
   }
@@ -376,7 +404,8 @@ function layout(meta, body) {
   const en = meta.lang === 'en';
   const url = SITE + meta.path;
   const ogImg = `${SITE}/assets/img/${meta.ogImage || 'og-image.jpg'}`;
-  const fullTitle = meta.path === '/' || meta.path === '/en/' || meta.article ? meta.title : `${meta.title} | ${en ? E.name : O.lawyer}`;
+  // v4.1: כותרת ארוכה (מעל 45 תווים) כבר מכילה את הנושא – בלי סיומת המותג, כדי שגוגל לא יקצר אותה
+  const fullTitle = meta.path === '/' || meta.path === '/en/' || meta.article || meta.title.length > 45 ? meta.title : `${meta.title} | ${en ? E.name : O.lawyer}`;
   const alt = meta.alternates ? meta.alternates.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${p}">`).join('\n  ') : '';
   const fontPreload = en
     ? `<link rel="preload" href="/assets/fonts/Frank-Ruhl-Libre-latin.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="preload" href="/assets/fonts/Assistant-latin.woff2" as="font" type="font/woff2" crossorigin>`
@@ -459,7 +488,44 @@ const sm = pages.filter((p) => !p.noindex && !p.path.endsWith('404.html'))
     return `  <url>\n    <loc>${SITE}${p.path}</loc>\n    <lastmod>${(p.article && (p.article.modified || p.article.published)) || today}</lastmod>\n    <priority>${pri}</priority>${alts}\n  </url>`;
   }).join('\n');
 write(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm}\n</urlset>\n`);
-write(join(DIST, 'robots.txt'), DEMO ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /thank-you/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// v4.1: מנועי חיפוש ועוזרי בינה מלאכותית מורשים במפורש (ציטוט באתר בתשובות ChatGPT, Claude, Perplexity, Gemini, Copilot).
+// לחסימת אימון מודלים בלבד: להעביר את GPTBot, ClaudeBot, Google-Extended, Applebot-Extended ו-CCBot לקבוצה עם Disallow: /
+const AI_BOTS = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
+write(join(DIST, 'robots.txt'), DEMO ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /thank-you/\n\n# AI search and assistants\n${AI_BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /thank-you/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+/* llms.txt: תקציר האתר לעוזרי בינה מלאכותית (llmstxt.org) – נבנה אוטומטית מבלוקי ה-meta */
+const home = pages.find((p) => p.path === '/');
+const practice = pages.filter((p) => p.service);
+const articles = pages.filter((p) => p.article).sort((a, b) => (b.article.modified || b.article.published).localeCompare(a.article.modified || a.article.published));
+const li = (p) => `- [${p.h1 || p.title}](${SITE}${p.path}): ${p.description}`;
+write(join(DIST, 'llms.txt'), `# ${O.name}
+
+> ${home.description}
+
+- עורך הדין המטפל: ${O.lawyer} (חבר לשכת עורכי הדין בישראל)
+- כתובת: ${O.street}, ${O.city}
+- טלפון: ${O.phone} · דוא״ל: ${O.email}
+- שעות פעילות: ${O.hours}
+- שפות שירות: עברית, English
+- שירות בכל הארץ; פגישות במשרד או בשיחת וידאו
+
+## תחומי עיסוק
+
+${practice.map(li).join('\n')}
+- [בדיקת חובת מינוי ממונה על הגנת הפרטיות](${SITE}/privacy-law/dpo-check/): שאלון של 4 שאלות; התשובות אינן נשמרות
+
+## מאמרים
+
+${articles.map(li).join('\n')}
+
+## עוד
+
+- [אודות המשרד](${SITE}/about/)
+- [יצירת קשר ותיאום פגישה](${SITE}/contact/)
+- [English](${SITE}/en/): ${pages.find((p) => p.path === '/en/').description}
+
+המידע באתר הוא כללי ואינו מהווה ייעוץ משפטי.
+`);
 write(join(DIST, '.nojekyll'), '');
 
 /* security.txt: expires in one year */
