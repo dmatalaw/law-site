@@ -10,6 +10,8 @@ const SRC = join(ROOT, 'src');
 const DIST = join(ROOT, 'dist');
 const cfg = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
 const O = cfg.office, E = cfg.officeEn;
+// v4.2: טווח שעות (08:30–18:00) בתוך טקסט עברי מתהפך בתצוגה ל-18:00–08:30 – בידוד כיווני (LRI…PDI) שומר על הסדר הנכון
+O.hours = O.hours.replace(/(\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2})/g, '\u2066$1\u2069');
 const SITE = cfg.siteUrl.replace(/\/$/, '');
 // BASE_PATH: נתיב בסיס לאירוח בתת-תיקייה (למשל GitHub Pages: /repo-name). DEMO=1: גרסת הדגמה – noindex ובלי שליחת טפסים.
 const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
@@ -39,11 +41,13 @@ const tokens = flatten({
   year: new Date().getFullYear(), updated: fmtDate(cfg.updated),
   waLink: `https://wa.me/${O.whatsapp}?text=${encodeURIComponent(O.whatsappText)}`,
   waLinkEn: `https://wa.me/${O.whatsapp}?text=${encodeURIComponent('Hello, I would like to schedule a consultation')}`,
-  mapsLink: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${O.street}, ${O.city}`)}`,
+  // v4.2: ממשק המפות בשפת הדף (hl=iw עברית, hl=en אנגלית). החיפוש תמיד לפי הכתובת בעברית – כך גוגל מאתר אותה בדיוק
+  mapsLink: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${O.street}, ${O.city}`)}&hl=iw`,
+  mapsLinkEn: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${O.street}, ${O.city}`)}&hl=en`,
 });
 const missing = new Set();
 const fill = (s) => s.replace(/\{\{([\w.]+)\}\}/g, (m, k) => {
-  if (k in tokens) return k.startsWith('waLink') || k === 'mapsLink' ? esc(tokens[k]) : esc(tokens[k]);
+  if (k in tokens) return k.startsWith('waLink') || k.startsWith('mapsLink') ? esc(tokens[k]) : esc(tokens[k]);
   missing.add(k); return m;
 });
 

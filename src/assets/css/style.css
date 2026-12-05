@@ -776,3 +776,21 @@ html.a11y-contrast .quiz fieldset { background: #000 !important; color: #fff !im
 
 html.a11y-contrast .notice { background: #000 !important; color: #fff !important; border-color: #fff !important; }
 html.a11y-contrast .notice__icon { background: #000; color: #ffef5a; border: 1px solid #fff; }
+
+/* =========================================================
+   גרסה 4.2 – שורות יצירת קשר לחיצות (אייקון + טקסט = קישור אחד)
+   ========================================================= */
+.contact-info a.contact-info__link {
+  flex: 1; display: flex; gap: 1rem; align-items: flex-start; min-height: 48px; padding: .35rem; margin: -.35rem;
+  border-radius: var(--radius); color: inherit; text-decoration: none; transition: background .2s var(--ease);
+}
+.contact-info__icon { transition: background .2s var(--ease), color .2s var(--ease); }
+.contact-info__text { display: block; }
+.contact-info__value { display: block; color: var(--navy-600); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(34 64 122 / .35); text-underline-offset: .2em; }
+.contact-info__hint { display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--gold-ink); }
+.contact-info a.contact-info__link:hover { background: var(--cream); text-decoration: none; }
+.contact-info a.contact-info__link:hover .contact-info__icon, .contact-info a.contact-info__link:focus-visible .contact-info__icon { background: var(--gold); color: var(--navy-900); }
+.contact-info a.contact-info__link:hover .contact-info__value { text-decoration-color: currentColor; }
+.contact-info a.contact-info__link:active { background: var(--cream-2); }
+.section--navy .contact-info a.contact-info__link:hover, .on-dark .contact-info a.contact-info__link:hover { background: rgb(255 255 255 / .06); }
+html.a11y-contrast .contact-info a.contact-info__link:hover { background: #222 !important; }
