@@ -40,15 +40,18 @@
 </section>
 
 <section class="section section--tight" aria-labelledby="urgent-title">
-  <div class="container split">
-    <div>
-      <p class="eyebrow">לעסקים ולארגונים</p>
-      <h2 id="urgent-title">תיקון 13 כבר נאכף.</h2>
-      <p class="lead">ביולי 2026 הטילה הרשות להגנת הפרטיות את העיצום הכספי הראשון מכוח התיקון, ופרסמה גילוי דעת סופי על חובת מינוי ממונה על הגנת הפרטיות. האם הארגון שלכם חייב במינוי?</p>
-    </div>
-    <div class="btn-row">
-      <a class="btn btn--gold" href="/privacy-law/dpo-check/">בדיקת חובת מינוי – 4 שאלות</a>
-      <a class="btn btn--outline" href="/articles/dpo-appointment/">מי חייב למנות ממונה?</a>
+  <div class="container">
+    <div class="notice reveal">
+      <div class="notice__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm-1 6h2v6h-2V7zm0 8h2v2h-2v-2z"/></svg></div>
+      <div class="notice__body">
+        <p class="eyebrow">לעסקים ולארגונים · עדכון יולי 2026</p>
+        <h2 id="urgent-title">תיקון 13 כבר נאכף.</h2>
+        <p>ביולי 2026 הטילה הרשות להגנת הפרטיות את העיצום הכספי הראשון מכוח התיקון, ופרסמה גילוי דעת סופי על חובת מינוי ממונה על הגנת הפרטיות. האם הארגון שלכם חייב במינוי?</p>
+      </div>
+      <div class="notice__actions">
+        <a class="btn btn--gold" href="/privacy-law/dpo-check/">בדיקת חובת מינוי – 4 שאלות</a>
+        <a class="btn btn--outline" href="/articles/dpo-appointment/">מי חייב למנות ממונה?</a>
+      </div>
     </div>
   </div>
 </section>
@@ -57,7 +60,7 @@
   <div class="container">
     <div class="section-head section-head--center reveal">
       <p class="eyebrow">תחומי עיסוק</p>
-      <h2 id="practice-title">ארבעה תחומי עיסוק. תשומת לב מלאה בכל אחד מהם.</h2>
+      <h2 id="practice-title">ארבעה תחומי עיסוק. תשומת&nbsp;לב מלאה בכל אחד מהם.</h2>
       <p class="lead">בחרנו להתמקד בתחומים שבהם החלטה אחת – או סכסוך אחד – יכולים להשפיע על עסק, על נכס או על משפחה לשנים רבות, ושם אנחנו משקיעים את מלוא תשומת הלב.</p>
     </div>
     <div class="grid grid--4">
@@ -330,9 +333,9 @@
       <h2 id="contact-title">נשמח לשמוע מכם</h2>
       <p class="lead">התקשרו, שלחו הודעת וואטסאפ או השאירו פרטים – ונחזור אליכם בהקדם, בדרך כלל עד סוף יום העבודה הבא.</p>
       <ul class="contact-info">
-        <li><span class="contact-info__icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><span><strong>טלפון</strong><a href="tel:{{office.phoneHref}}" dir="ltr">{{office.phone}}</a></span></li>
-        <li><span class="contact-info__icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span><span><strong>דוא״ל</strong><a href="mailto:{{office.email}}">{{office.email}}</a></span></li>
-        <li><span class="contact-info__icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></span><span><strong>כתובת</strong>{{office.street}}, {{office.city}}</span></li>
+        <li><a class="contact-info__link" href="tel:{{office.phoneHref}}"><span class="contact-info__icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><span class="contact-info__text"><strong>טלפון</strong><span class="contact-info__value" dir="ltr">{{office.phone}}</span></span></a></li>
+        <li><a class="contact-info__link" href="mailto:{{office.email}}"><span class="contact-info__icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span><span class="contact-info__text"><strong>דוא״ל</strong><span class="contact-info__value">{{office.email}}</span></span></a></li>
+        <li><a class="contact-info__link" href="{{mapsLink}}" target="_blank" rel="noopener"><span class="contact-info__icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></span><span class="contact-info__text"><strong>כתובת</strong><span class="contact-info__value">{{office.street}}, {{office.city}}</span><span class="contact-info__hint">ניווט במפות Google</span><span class="sr-only"> (נפתח בחלון חדש)</span></span></a></li>
         <li><span class="contact-info__icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.5 2.1-.8 1.3L11 13V7h2v5.4z"/></svg></span><span><strong>שעות פעילות</strong>{{office.hours}}</span></li>
       </ul>
     </div>
