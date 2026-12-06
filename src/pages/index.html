@@ -22,7 +22,7 @@
       <p class="hero__lead">הגנת הפרטיות לעסקים, עסקאות נדל״ן, דיני משפחה, ליטיגציה ובוררות. מי שפוגש אתכם בפגישה הראשונה הוא מי שמנסח, מנהל את המשא ומתן ועונה לטלפון – בשפה ברורה ובדיסקרטיות.</p>
       <div class="btn-row">
         <a class="btn btn--gold" href="/contact/">לתיאום פגישת ייעוץ</a>
-        <a class="btn btn--outline-light" href="#practice">לתחומי העיסוק</a>
+        <a class="btn btn--outline-light" href="#start">מה מביא אתכם אלינו?</a>
       </div>
       <ul class="hero__trust" aria-label="עקרונות העבודה">
         <li>עורך הדין עצמו מטפל בתיק</li>
@@ -37,6 +37,41 @@
     <svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
     <svg class="i-play" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>
   </button>
+</section>
+
+<section class="section" id="start" aria-labelledby="start-title">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">מאיפה מתחילים</p>
+      <h2 id="start-title">מה מביא אתכם אלינו?</h2>
+      <p class="lead">בחרו את המצב שלכם. לכל מצב הכנו דף קצר: מה עושים עכשיו, אילו מועדים חשוב להכיר ומה להביא לפגישה הראשונה.</p>
+    </div>
+    <div class="gates">
+      <div class="gate reveal">
+        <p class="gate__tag">דירה, משפחה, סכסוך</p>
+        <h3>לפרטיים ולמשפחות</h3>
+        <ul class="sit-list">
+          <li><a href="/situations/buying-apartment/"><span><strong>קונים דירה</strong><small>מה בודקים לפני שחותמים, ומה צריך לקרות אחרי</small></span></a></li>
+          <li><a href="/situations/getting-married/"><span><strong>מתחתנים או עוברים לגור יחד</strong><small>הסכם ממון או הסכם חיים משותפים</small></span></a></li>
+          <li><a href="/situations/parent-lpa/"><span><strong>ההורה מתבגר</strong><small>ייפוי כוח מתמשך – כל עוד אפשר לחתום</small></span></a></li>
+          <li><a href="/situations/inheritance/"><span><strong>נפטר בן משפחה</strong><small>צו ירושה או צו קיום צוואה, ומה הלאה</small></span></a></li>
+          <li><a href="/situations/sued/"><span><strong>קיבלתי כתב תביעה</strong><small>מה עושים ואיזה מועד אסור לפספס</small></span></a></li>
+        </ul>
+        <a class="btn btn--navy" href="/private/">כל הנושאים לפרטיים</a>
+      </div>
+      <div class="gate gate--navy reveal">
+        <p class="gate__tag">פרטיות, חוזים, סכסוכים</p>
+        <h3>לעסקים ולארגונים</h3>
+        <ul class="sit-list">
+          <li><a href="/situations/dpo/"><span><strong>האם אנחנו חייבים ממונה פרטיות?</strong><small>בדיקה של 4 שאלות, ומה עושים עם התוצאה</small></span></a></li>
+          <li><a href="/situations/data-breach/"><span><strong>היה אצלנו אירוע אבטחת מידע</strong><small>בלימה, תיעוד, ייעוץ ודיווח – בסדר הנכון</small></span></a></li>
+          <li><a href="/situations/business-dispute/"><span><strong>סכסוך עם ספק, לקוח או שותף</strong><small>לפני שמגישים תביעה או מגיבים למכתב דרישה</small></span></a></li>
+          <li><a href="/situations/sued/"><span><strong>קיבלנו כתב תביעה</strong><small>מה עושים ואיזה מועד אסור לפספס</small></span></a></li>
+        </ul>
+        <a class="btn btn--gold" href="/business/">כל הנושאים לעסקים</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="section section--tight" aria-labelledby="urgent-title">
@@ -172,44 +207,6 @@
         <h3>שפה ברורה</h3>
         <p>תבינו כל מסמך לפני שאתם חותמים עליו – ותדעו מה הצעד הבא.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="aud-title">
-  <div class="container">
-    <div class="section-head section-head--center reveal">
-      <p class="eyebrow">למי אנחנו עובדים</p>
-      <h2 id="aud-title">לקוחות עסקיים ופרטיים</h2>
-    </div>
-    <div class="audience">
-      <article class="audience__card reveal">
-        {% img office-hall | מסדרון משרדים מואר עם קירות זכוכית | | | (max-width: 860px) 100vw, 50vw %}
-        <div class="audience__body">
-          <h3>לעסקים ולחברות</h3>
-          <p>ליווי שוטף בנושאי פרטיות ומידע – מהשאלה הראשונה של צוות המוצר ועד הדיווח לרשות.</p>
-          <ul>
-            <li>ממונה הגנת פרטיות (DPO) חיצוני בליווי שוטף</li>
-            <li>מדיניות, נהלים והדרכות לצוות</li>
-            <li>חוזים מול ספקים ולקוחות</li>
-            <li>ייצוג בסכסוכים מסחריים ובבוררות</li>
-          </ul>
-          <a class="btn btn--navy" href="/privacy-law/">שירותים לעסקים</a>
-        </div>
-      </article>
-      <article class="audience__card reveal">
-        {% img couple-signing | בני זוג חותמים על מסמך ליד שולחן עבודה | | | (max-width: 860px) 100vw, 50vw %}
-        <div class="audience__body">
-          <h3>לפרטיים ולמשפחות</h3>
-          <p>רגעים גדולים בחיים – דירה חדשה, נישואין, תכנון העתיד – עם מי שמסביר ושומר עליכם.</p>
-          <ul>
-            <li>רכישה ומכירה של דירה</li>
-            <li>הסכם ממון וצוואה</li>
-            <li>ייפוי כוח מתמשך</li>
-          </ul>
-          <a class="btn btn--navy" href="/real-estate/">שירותים לפרטיים</a>
-        </div>
-      </article>
     </div>
   </div>
 </section>

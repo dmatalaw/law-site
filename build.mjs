@@ -104,7 +104,21 @@ for (const f of walk(join(SRC, 'static'))) {
 /* ---------- navigation ---------- */
 const NAV_HE = [
   { href: '/', label: 'ראשי' },
-  { href: '/about/', label: 'אודות' },
+  { label: 'לפרטיים', id: 'private', children: [
+      { href: '/private/', label: 'כל הנושאים לפרטיים ולמשפחות', desc: 'בחרו את המצב שלכם' },
+      { href: '/situations/buying-apartment/', label: 'קונים דירה', desc: 'מה בודקים לפני שחותמים' },
+      { href: '/situations/getting-married/', label: 'מתחתנים או עוברים לגור יחד', desc: 'הסכם ממון או הסכם חיים משותפים' },
+      { href: '/situations/parent-lpa/', label: 'הורה מתבגר – ייפוי כוח מתמשך', desc: 'כל עוד ההורה יכול לחתום' },
+      { href: '/situations/inheritance/', label: 'נפטר בן משפחה – ירושה', desc: 'צו ירושה או צו קיום צוואה' },
+      { href: '/situations/sued/', label: 'קיבלתי כתב תביעה', desc: 'מה עושים ואיזה מועד אסור לפספס' },
+  ] },
+  { label: 'לעסקים', id: 'business', children: [
+      { href: '/business/', label: 'כל הנושאים לעסקים ולארגונים', desc: 'בחרו את המצב שלכם' },
+      { href: '/situations/dpo/', label: 'האם אנחנו חייבים ממונה פרטיות?', desc: 'בדיקה ראשונית ומה עושים עם התוצאה' },
+      { href: '/situations/data-breach/', label: 'היה אצלנו אירוע אבטחת מידע', desc: 'בלימה, תיעוד, ייעוץ ודיווח' },
+      { href: '/situations/business-dispute/', label: 'סכסוך עם ספק, לקוח או שותף', desc: 'לפני תביעה או מכתב דרישה' },
+      { href: '/situations/sued/', label: 'קיבלנו כתב תביעה', desc: 'מה עושים ואיזה מועד אסור לפספס' },
+  ] },
   { label: 'תחומי עיסוק', id: 'practice', children: [
     { href: '/privacy-law/', label: 'הגנת הפרטיות ו-DPO', desc: 'תיקון 13, ממונה פרטיות, GDPR' },
     { href: '/privacy-law/dpo-check/', label: 'בדיקת חובת מינוי ממונה', desc: '4 שאלות · התשובות אינן נשמרות' },
@@ -113,6 +127,7 @@ const NAV_HE = [
     { href: '/litigation/', label: 'ליטיגציה ובוררות', desc: 'תביעות אזרחיות ומסחריות, בוררות, ערעורים' },
   ] },
   { href: '/articles/', label: 'מאמרים' },
+  { href: '/about/', label: 'אודות' },
   { href: '/contact/', label: 'צור קשר' },
 ];
 const NAV_EN = [
@@ -221,6 +236,8 @@ function footer(meta) {
       ${cfg.social.linkedin ? `<a class="site-footer__social" href="${cfg.social.linkedin}" rel="noopener" target="_blank">${ICON.linkedin}<span>LinkedIn<span class="sr-only"> (נפתח בחלון חדש)</span></span></a>` : ''}
     </div>
     <div><h2 class="site-footer__title">תחומי עיסוק</h2><ul class="site-footer__list site-footer__list--plain">
+      <li><a href="/private/">לפרטיים ולמשפחות</a></li>
+      <li><a href="/business/">לעסקים ולארגונים</a></li>
       <li><a href="/privacy-law/">הגנת הפרטיות ו-DPO</a></li>
       <li><a href="/real-estate/">נדל״ן ומקרקעין</a></li>
       <li><a href="/family-law/">משפחה, צוואות וירושה</a></li>
