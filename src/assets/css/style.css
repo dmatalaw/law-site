@@ -826,9 +826,11 @@ html.a11y-contrast .contact-info a.contact-info__link:hover { background: #222 !
 .bring li { padding: .8rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
 .bring .check { cursor: pointer; }
 .callout--navy a { color: var(--gold-light); font-weight: 700; }
+.callout__tel { white-space: nowrap; }
 html.a11y-contrast :is(.gate, .gate--navy, .sit-card, .sit-list a, .bring li) { background: #000 !important; color: #fff !important; border-color: #fff !important; }
 html.a11y-contrast :is(.sit-list small, .sit-card p, .deadline__when, .gate__tag) { color: #fff !important; }
 @media print {
   .bring li { border-color: #999; break-inside: avoid; }
   [data-print], .sit-list a::after { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
 }
