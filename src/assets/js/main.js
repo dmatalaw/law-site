@@ -219,11 +219,13 @@
   const applyArea = (scroll) => {
     const m = location.hash.match(/(?:^#|&)area=([\w-]+)/);
     const sel = $('#f-area');
-    if (!m || !sel) return;
-    const opt = $(`option[data-key="${m[1]}"]`, sel);
+    const def = $('[data-default-area]');
+    const key = m ? m[1] : (!scroll && def ? def.dataset.defaultArea : null);
+    if (!key || !sel) return;
+    const opt = $(`option[data-key="${key}"]`, sel);
     if (!opt) return;
     opt.selected = true;
-    if (scroll) {
+    if (scroll && m) {
       const card = $('#contact-form');
       if (card) card.scrollIntoView({ behavior: document.documentElement.classList.contains('a11y-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       const first = $('#f-name');
@@ -232,6 +234,9 @@
   };
   applyArea(false);
   window.addEventListener('hashchange', () => applyArea(true));
+
+  /* ---------- Print buttons (situation checklists) ---------- */
+  $$('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
 
   /* ---------- Current year fallbacks ---------- */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
