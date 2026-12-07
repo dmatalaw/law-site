@@ -681,7 +681,11 @@ html.a11y-contrast .band::before { background: rgb(0 0 0 / .9) !important; }
 .section--black .quote figcaption span { color: #b0b0b0; }
 .section--black .note { color: #a8a8a8; }
 .split__media img.split__media--duo { object-position: 42% 50%; }
-@media (max-width: 760px) { .hero--slides::before { background: linear-gradient(180deg, rgb(7 18 38 / .72) 0%, rgb(7 18 38 / .88) 100%); } }
+/* v5.3: lighter overlay on the rotating photos. It stays dense behind the text and opens up on the free side. */
+.hero--slides::before { background: linear-gradient(270deg, rgb(11 22 38 / .86) 0%, rgb(11 22 38 / .72) 60%, rgb(11 22 38 / .4) 100%); }
+@media (min-width: 1081px) { .hero--slides::before { background: linear-gradient(270deg, rgb(11 22 38 / .86) 0%, rgb(11 22 38 / .72) 45%, rgb(11 22 38 / .6) 64%, rgb(11 22 38 / .14) 100%); } }
+@media (max-width: 760px) { .hero--slides::before { background: linear-gradient(180deg, rgb(7 18 38 / .68) 0%, rgb(7 18 38 / .66) 100%); } .hero--slides .eyebrow { color: var(--gold-light); } }
+.hero--slides .hero__slide:first-child img { filter: brightness(1.2); } /* night photo */
 
 /* ---------- v2.2: DPO check questionnaire ---------- */
 .quiz { display: grid; gap: 1.25rem; }
