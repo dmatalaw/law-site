@@ -855,3 +855,15 @@ html.a11y-contrast :is(.sit-list small, .sit-card p, .deadline__when, .gate__tag
 .pullquote figcaption span { display: block; font-weight: 400; font-size: var(--fs-xs); color: var(--ink-soft); margin-top: .2rem; }
 .pullquote__note { max-width: 620px; margin: 1rem auto 0; color: var(--ink-soft); }
 html.a11y-contrast .pullquote blockquote p { color: #fff !important; }
+
+/* ---------- v5.5: case-law boxes and quotes inside articles ---------- */
+.case-law { margin: 2rem 0; padding: 1.4rem 1.6rem; background: #fff; border: 1px solid var(--line); border-inline-start: 4px solid var(--navy); border-radius: var(--radius); }
+.prose .case-law h3 { margin: 0 0 .9rem; font-size: 1.15rem; color: var(--navy); }
+.case-law ul { margin: 0; padding-inline-start: 1.1rem; font-size: 1.05rem; line-height: 1.8; }
+.prose .case-law li { margin-bottom: 1rem; }
+.prose .case-law li:last-child { margin-bottom: 0; }
+.case-law cite { display: block; margin-bottom: .2rem; font-style: normal; font-weight: 700; color: var(--navy); }
+.prose .pullquote { margin: 2.75rem 0; }
+.prose .pullquote blockquote p { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.45rem); }
+html.a11y-contrast .case-law { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+html.a11y-contrast .case-law cite, html.a11y-contrast .prose .case-law h3 { color: #fff !important; }
