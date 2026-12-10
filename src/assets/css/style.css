@@ -867,3 +867,12 @@ html.a11y-contrast .pullquote blockquote p { color: #fff !important; }
 .prose .pullquote blockquote p { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.45rem); }
 html.a11y-contrast .case-law { background: #000 !important; color: #fff !important; border-color: #fff !important; }
 html.a11y-contrast .case-law cite, html.a11y-contrast .prose .case-law h3 { color: #fff !important; }
+
+/* ---------- v5.8: due-diligence cards (real-estate page) ---------- */
+.dd h3 { display: flex; align-items: baseline; gap: .7rem; margin-bottom: 1rem; }
+.dd__num { font-family: var(--ff-serif); font-size: 1.7rem; font-weight: 700; line-height: 1; color: var(--gold-ink); }
+.dd ul { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: .8rem; font-size: var(--fs-sm); color: var(--ink-soft); line-height: 1.7; }
+.dd li strong { color: var(--navy); }
+.dd a, .dd__foot a { color: var(--navy); font-weight: 600; }
+.dd__foot { margin: 2rem 0 0; max-width: 760px; color: var(--ink-soft); }
+html.a11y-contrast .dd li strong, html.a11y-contrast .dd__num, html.a11y-contrast .dd a, html.a11y-contrast .dd__foot a { color: #fff !important; }
