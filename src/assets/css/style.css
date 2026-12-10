@@ -838,3 +838,20 @@ html.a11y-contrast :is(.sit-list small, .sit-card p, .deadline__when, .gate__tag
   [data-print], .sit-list a::after { display: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------- v5.4: human voice – people section, maxims, pull quotes ---------- */
+.people { text-align: center; }
+.people .eyebrow { justify-content: center; }
+.people p:not(.eyebrow):not(.lead) { max-width: 680px; margin-inline: auto; }
+.quote--maxim blockquote p { font-family: var(--ff-serif); font-size: 1.3rem; line-height: 1.55; }
+.quote--maxim figcaption { margin-top: auto; }
+.quote__takeaway { margin: 1.1rem 0 0; padding-top: 1rem; border-top: 1px solid rgb(201 165 90 / .35); font-size: var(--fs-sm); }
+.section--black .quote__takeaway { color: #d6d6d6; }
+.pullquote { margin: 0; text-align: center; }
+.pullquote blockquote { margin: 0; }
+.pullquote blockquote::before { content: ""; display: block; width: 3rem; height: 2px; margin: 0 auto 1.25rem; background: var(--gold); }
+.pullquote blockquote p { font-family: var(--ff-serif); font-size: clamp(1.3rem, 1.1rem + .9vw, 1.7rem); line-height: 1.5; color: var(--navy); margin: 0; }
+.pullquote figcaption { margin-top: 1rem; font-weight: 700; color: var(--ink); }
+.pullquote figcaption span { display: block; font-weight: 400; font-size: var(--fs-xs); color: var(--ink-soft); margin-top: .2rem; }
+.pullquote__note { max-width: 620px; margin: 1rem auto 0; color: var(--ink-soft); }
+html.a11y-contrast .pullquote blockquote p { color: #fff !important; }
